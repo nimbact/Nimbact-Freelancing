@@ -146,23 +146,27 @@ function About() {
     'Practical support after launch, not just handoff',
   ]
 
-  const forWho = [
-    'Local businesses moving online for the first time',
-    'Founders who need an MVP built lean and fast',
-    'Growing brands needing a better web presence',
-    'Small teams who want direct, no-jargon communication',
-  ]
-
   return (
     <section id="about" ref={ref} style={{ background: 'var(--bg-offset)', padding: '100px 0' }}>
       <div className="container">
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '60px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '60px', alignItems: 'center' }}>
 
-          <div className="fade-up">
+          <div className="fade-up" style={{ position: 'relative' }}>
+             <div style={{ width: '100%', maxWidth: '400px', aspectRatio: '1/1', background: 'var(--bg-elevated)', borderRadius: '12px', border: '1px solid var(--border-color)', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+               {/* Replace this div with a real <img src="/founder.jpg" /> once you have a photo */}
+               <span style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>[ Your Photo Here ]</span>
+             </div>
+             <div style={{ display: 'flex', gap: '16px', marginTop: '24px' }}>
+                <a href="#" style={{ color: 'var(--text-primary)', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500 }}>LinkedIn ↗</a>
+                <a href="#" style={{ color: 'var(--text-primary)', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500 }}>GitHub ↗</a>
+             </div>
+          </div>
+
+          <div className="fade-up delay-1">
             <span className="section-label">The Founder</span>
             <h2 style={{ fontSize: '2rem', marginBottom: '24px' }}>Hi, I'm Akshay. I build businesses, not just websites.</h2>
             <p style={{ marginBottom: '20px' }}>
-              I noticed a gap in the market: big agencies are too slow and expensive, while freelancers can be unreliable. I bridge that gap. Nimbact is a founder-led web studio based right here in Kerala — I offer the technical depth of a senior engineer with the personal attention of a consultant.
+              I noticed a gap in the market: big agencies are too slow and expensive, while freelancers can be unreliable. I bridge that gap. Nimbact is a founder-led web studio based right here in Kerala — I approach every project with the same depth and accountability you'd expect from an experienced engineer, combined with the personal attention of a consultant.
             </p>
             <p style={{ marginBottom: '20px' }}>
               When you hire Nimbact, you are not getting a project manager who passes messages to a dev team. You get me — directly. I ask "how does this make your business money?" before I write a single line of code.
@@ -170,11 +174,9 @@ function About() {
             <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem' }}>
               Available during IST business hours. Fluent in English, Malayalam, and Hindi.
             </p>
-          </div>
 
-          <div className="fade-up delay-1">
-            <span className="section-label">Why Work With Me</span>
-            <ul style={{ listStyle: 'none', padding: 0, marginBottom: '40px' }}>
+            <span className="section-label" style={{ marginTop: '40px' }}>Why Work With Me</span>
+            <ul style={{ listStyle: 'none', padding: 0, marginBottom: '0' }}>
               {reasons.map((r, i) => (
                 <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', marginBottom: '16px', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
                   <span style={{ color: 'var(--text-primary)', marginTop: '1px', flexShrink: 0 }}><IconCheck /></span>
@@ -182,18 +184,64 @@ function About() {
                 </li>
               ))}
             </ul>
-
-            <span className="section-label">Best For</span>
-            <ul style={{ listStyle: 'none', padding: 0 }}>
-              {forWho.map((c, i) => (
-                <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', marginBottom: '12px', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
-                  <span style={{ color: 'var(--text-muted)', flexShrink: 0 }}>—</span>
-                  {c}
-                </li>
-              ))}
-            </ul>
           </div>
 
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ============================================================
+   PORTFOLIO / PROOF (NEW SECTION)
+============================================================ */
+function Portfolio() {
+  const ref = useScrollReveal()
+
+  const projects = [
+    {
+      title: "Clinic Booking Portal",
+      type: "Custom Web App",
+      desc: "A custom appointment system allowing patients to book, reschedule, and receive WhatsApp notifications automatically.",
+      status: "Concept Project"
+    },
+    {
+      title: "Local Retail Store",
+      type: "Ecommerce Store",
+      desc: "A fast, mobile-optimized Shopify store bringing a local brick-and-mortar business online with local delivery area restrictions.",
+      status: "Demo Project"
+    },
+    {
+      title: "Consulting Agency",
+      type: "Business Website",
+      desc: "A high-conversion landing page optimized to capture B2B leads directly into a CRM.",
+      status: "Concept Project"
+    }
+  ]
+
+  return (
+    <section id="portfolio" ref={ref}>
+      <div className="container">
+        <div className="section-header fade-up">
+          <span className="section-label">Selected Work</span>
+          <h2>Proof is in the product.</h2>
+          <p>I build clean, functional, and fast digital experiences. Need to see more? I can build a custom demo for your specific business case.</p>
+        </div>
+        
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px' }} className="fade-up delay-1">
+          {projects.map((p, i) => (
+            <div key={i} style={{ background: 'var(--bg-elevated)', padding: '32px', borderRadius: '12px', border: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+                <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-muted)' }}>{p.type}</span>
+                <span style={{ fontSize: '0.75rem', padding: '4px 8px', background: 'var(--bg-offset)', borderRadius: '4px', color: 'var(--text-secondary)' }}>{p.status}</span>
+              </div>
+              <h3 style={{ fontSize: '1.25rem', marginBottom: '12px', color: 'var(--text-primary)' }}>{p.title}</h3>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.6, marginBottom: '24px', flexGrow: 1 }}>{p.desc}</p>
+              <a href="#" style={{ color: 'white', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500, display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                View Project ↗
+              </a>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -224,13 +272,7 @@ function Services() {
       title: 'Custom Web Apps & MVPs',
       desc: 'Bespoke MERN stack applications when templates are not enough — dashboards, booking systems, startup MVPs, and internal tools.',
       list: ['Admin dashboards & portals', 'Booking & scheduling systems', 'User authentication & workflows', 'API development'],
-    },
-    {
-      icon: <IconZap />,
-      title: 'Automation & Integrations',
-      desc: 'Connect your website to your tools — WhatsApp auto-replies, email sequences, lead routing, and Zapier connections.',
-      list: ['WhatsApp business automation', 'Email sequence setup', 'Zapier / Make workflows', 'Simple lead funnels'],
-    },
+    }
   ]
 
   return (
@@ -463,6 +505,38 @@ function FAQ() {
 function Contact() {
   const ref = useScrollReveal()
   const [submitted, setSubmitted] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [errorMsg, setErrorMsg] = useState('')
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    setIsSubmitting(true)
+    setErrorMsg('')
+    
+    // Grab form data
+    const formData = new FormData(e.target)
+    // Replace with your Web3Forms Access Key
+    formData.append("access_key", "42a76aab-b691-47f5-af78-83c291116aed")
+    
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData
+      });
+      
+      const data = await response.json();
+      
+      if (data.success) {
+        setSubmitted(true)
+      } else {
+        setErrorMsg('Something went wrong. Please try emailing me directly.')
+      }
+    } catch (error) {
+      setErrorMsg('Network error. Please try emailing me directly.')
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
 
   return (
     <section id="contact" ref={ref}>
@@ -477,13 +551,18 @@ function Contact() {
               <p style={{ marginTop: '12px', fontSize: '0.85rem', color: 'var(--text-muted)' }}>Replies within 24 hours on business days.</p>
             </div>
             <div className="contact-methods">
-              <a href="mailto:nimbact@gmail.com" className="contact-method">
+              <a href="mailto:hello@nimbact.com" className="contact-method">
                 <span>Direct Email</span>
-                <strong>nimbact@gmail.com</strong>
+                <strong>hello@nimbact.com</strong>
               </a>
               <a href="https://wa.me/919074592275" target="_blank" rel="noopener noreferrer" className="contact-method">
                 <span>WhatsApp only</span>
                 <strong>+91 90745 92275</strong>
+              </a>
+              {/* Replace the href here with your Calendly link */}
+              <a href="https://calendly.com/nimbact/15-minute-discovery-call" target="_blank" rel="noopener noreferrer" className="contact-method" style={{ border: '1px solid var(--accent-light)', background: 'rgba(255,255,255,0.03)' }}>
+                <span>Schedule a Meeting</span>
+                <strong>Book a 15-min call ↗</strong>
               </a>
             </div>
           </div>
@@ -495,31 +574,34 @@ function Contact() {
                 <p>Thank you. I will review your requirements and get back to you within 24 hours.</p>
               </div>
             ) : (
-              <form onSubmit={e => { e.preventDefault(); setSubmitted(true) }}>
+              <form onSubmit={handleSubmit}>
                 <div className="form-group">
                   <label htmlFor="name">Your name</label>
-                  <input type="text" id="name" required className="form-control" placeholder="Ravi Kumar" />
+                  <input type="text" id="name" name="name" required className="form-control" placeholder="Ravi Kumar" />
                 </div>
                 <div className="form-group">
                   <label htmlFor="contact">Email or WhatsApp number</label>
-                  <input type="text" id="contact" required className="form-control" placeholder="Where can I reach you?" />
+                  <input type="text" id="contact" name="contact" required className="form-control" placeholder="Where can I reach you?" />
                 </div>
                 <div className="form-group">
                   <label htmlFor="interest">What do you need?</label>
-                  <select id="interest" className="form-control">
-                    <option>Business Website</option>
-                    <option>Ecommerce Store</option>
-                    <option>Custom Web App / MVP</option>
-                    <option>Maintenance / Fixes</option>
-                    <option>Not sure yet</option>
+                  <select id="interest" name="interest" className="form-control">
+                    <option value="Business Website">Business Website</option>
+                    <option value="Ecommerce Store">Ecommerce Store</option>
+                    <option value="Custom Web App / MVP">Custom Web App / MVP</option>
+                    <option value="Maintenance / Fixes">Maintenance / Fixes</option>
+                    <option value="Not sure yet">Not sure yet</option>
                   </select>
                 </div>
                 <div className="form-group">
                   <label htmlFor="message">Tell me about your business or idea</label>
-                  <textarea id="message" required className="form-control"
+                  <textarea id="message" name="message" required className="form-control"
                             placeholder="Tell me what you need help with — a new website, a store, a custom system, or just an idea you want to explore..."></textarea>
                 </div>
-                <button type="submit" className="btn btn-primary form-submit">Send Message</button>
+                {errorMsg && <p style={{ color: '#ef4444', marginBottom: '16px', fontSize: '0.9rem' }}>{errorMsg}</p>}
+                <button type="submit" className="btn btn-primary form-submit" disabled={isSubmitting}>
+                  {isSubmitting ? 'Sending...' : 'Send Message'}
+                </button>
               </form>
             )}
           </div>
@@ -541,11 +623,13 @@ function Footer() {
         <div className="footer-top">
           <div className="footer-logo">nimbact.</div>
           <div className="footer-links">
-            <a href="#about">About</a>
+            <a href="#portfolio">Work</a>
             <a href="#services">Services</a>
+            <a href="#about">About</a>
             <a href="#pricing">Pricing</a>
-            <a href="#faq">FAQ</a>
             <a href="#contact">Contact</a>
+            <a href="#" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-muted)' }}>LinkedIn</a>
+            <a href="#" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-muted)' }}>GitHub</a>
           </div>
         </div>
         <div className="footer-bottom">
@@ -566,8 +650,9 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
-        <About />
+        <Portfolio />
         <Services />
+        <About />
         <Process />
         <Packages />
         <FAQ />
