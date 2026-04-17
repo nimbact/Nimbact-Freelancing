@@ -239,7 +239,9 @@ function Portfolio() {
               <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.6, marginBottom: '24px', flexGrow: 1 }}>{p.desc}</p>
               <a href="#" style={{ color: 'white', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500, display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
                 View Project ↗
-           </a>
+              </a>
+            </div>
+          ))}
         </div>
       </div>
     </section>
