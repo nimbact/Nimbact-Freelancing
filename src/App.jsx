@@ -324,10 +324,10 @@ function Packages() {
   ]
 
   const promise = [
-    'You own the domain — registered in your name',
-    'You own the source code — handed over on launch',
-    'You own the hosting account — I set it up for you',
-    'I provide the technical support to keep it running',
+    'Domain registered in your name — I guide the setup step by step',
+    'Hosting account under your email — you stay in full control',
+    'Source code handed over to you on launch day',
+    'I manage the technical work; you own everything from day one',
   ]
 
   return (
@@ -379,6 +379,9 @@ function Packages() {
 
         <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', textAlign: 'center', marginTop: '24px' }}>
           Payment terms: 50% upfront, 50% before launch. Milestone-based for larger projects.
+        </p>
+        <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', textAlign: 'center', marginTop: '8px' }}>
+          Domain & hosting fees are billed separately in your name unless included in a custom package. I help you find the most cost-effective option and handle the full setup.
         </p>
       </div>
     </section>
@@ -474,13 +477,13 @@ function Contact() {
               <p style={{ marginTop: '12px', fontSize: '0.85rem', color: 'var(--text-muted)' }}>Replies within 24 hours on business days.</p>
             </div>
             <div className="contact-methods">
-              <a href="mailto:hello@nimbact.com" className="contact-method">
+              <a href="mailto:nimbact@gmail.com" className="contact-method">
                 <span>Direct Email</span>
-                <strong>hello@nimbact.com</strong>
+                <strong>nimbact@gmail.com</strong>
               </a>
-              <a href="https://wa.me/919999999999" target="_blank" rel="noopener noreferrer" className="contact-method">
-                <span>WhatsApp (faster)</span>
-                <strong>+91 9999 999 999</strong>
+              <a href="https://wa.me/919074592275" target="_blank" rel="noopener noreferrer" className="contact-method">
+                <span>WhatsApp only</span>
+                <strong>+91 90745 92275</strong>
               </a>
             </div>
           </div>
