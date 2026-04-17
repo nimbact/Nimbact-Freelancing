@@ -198,50 +198,21 @@ function About() {
 function Portfolio() {
   const ref = useScrollReveal()
 
-  const projects = [
-    {
-      title: "Clinic Booking Portal",
-      type: "Custom Web App",
-      desc: "A custom appointment system allowing patients to book, reschedule, and receive WhatsApp notifications automatically.",
-      status: "Concept Project"
-    },
-    {
-      title: "Local Retail Store",
-      type: "Ecommerce Store",
-      desc: "A fast, mobile-optimized Shopify store bringing a local brick-and-mortar business online with local delivery area restrictions.",
-      status: "Demo Project"
-    },
-    {
-      title: "Consulting Agency",
-      type: "Business Website",
-      desc: "A high-conversion landing page optimized to capture B2B leads directly into a CRM.",
-      status: "Concept Project"
-    }
-  ]
-
   return (
     <section id="portfolio" ref={ref}>
       <div className="container">
         <div className="section-header fade-up">
           <span className="section-label">Selected Work</span>
-          <h2>Proof is in the product.</h2>
-          <p>I build clean, functional, and fast digital experiences. Need to see more? I can build a custom demo for your specific business case.</p>
+          <h2>Portfolio in progress.</h2>
+          <p>I am currently building out three comprehensive demo projects to showcase my architecture and UI capabilities. They will be live here shortly.</p>
         </div>
         
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px' }} className="fade-up delay-1">
-          {projects.map((p, i) => (
-            <div key={i} style={{ background: 'var(--bg-elevated)', padding: '32px', borderRadius: '12px', border: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-                <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-muted)' }}>{p.type}</span>
-                <span style={{ fontSize: '0.75rem', padding: '4px 8px', background: 'var(--bg-offset)', borderRadius: '4px', color: 'var(--text-secondary)' }}>{p.status}</span>
-              </div>
-              <h3 style={{ fontSize: '1.25rem', marginBottom: '12px', color: 'var(--text-primary)' }}>{p.title}</h3>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.6, marginBottom: '24px', flexGrow: 1 }}>{p.desc}</p>
-              <a href="#" style={{ color: 'white', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500, display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                View Project ↗
-              </a>
-            </div>
-          ))}
+        <div style={{ background: 'transparent', border: '1px dashed var(--border)', padding: '60px 40px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }} className="fade-up delay-1">
+           <h3 style={{ marginBottom: '16px', fontSize: '1.25rem' }}>Need to see my capabilities right now?</h3>
+           <p style={{ color: 'var(--text-secondary)', marginBottom: '32px', maxWidth: '500px' }}>Skip the wait. Book a quick 15-minute call and I will happily walk you through live developmental systems and custom code architecture privately over a screen share.</p>
+           <a href="#contact" className="btn btn-ghost" style={{ padding: '12px 24px', fontSize: '0.9rem' }}>
+              Request Private Demo
+           </a>
         </div>
       </div>
     </section>
