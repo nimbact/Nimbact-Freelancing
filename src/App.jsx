@@ -642,11 +642,55 @@ function Footer() {
 }
 
 /* ============================================================
+   SPLASH SCREEN
+============================================================ */
+function SplashScreen({ onComplete }) {
+  const [phase, setPhase] = useState(0)
+  const [mounted, setMounted] = useState(true)
+
+  useEffect(() => {
+    // Give user a moment of black screen, then fade in 'hello.'
+    const t1 = setTimeout(() => setPhase(1), 300) 
+    // Snap change to 'nimbact.'
+    const t2 = setTimeout(() => setPhase(2), 1400) 
+    // Trigger slide up animation
+    const t3 = setTimeout(() => setPhase(3), 2400) 
+    // Wait for slide up to finish, then unmount so it's removed from DOM
+    const t4 = setTimeout(() => {
+      setMounted(false)
+      onComplete()
+    }, 3200) 
+
+    return () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); clearTimeout(t4); }
+  }, [onComplete])
+
+  if (!mounted) return null
+
+  return (
+    <div className={`splash-screen ${phase === 3 ? 'slide-up' : ''}`}>
+      <div className="splash-content">
+        {phase < 2 ? (
+          <span className={`splash-text ${phase === 1 ? 'visible' : ''}`}>hello.</span>
+        ) : (
+          <span className="splash-text visible fade-in-fast">nimbact.</span>
+        )}
+      </div>
+      <div className="splash-progress-container">
+         <div className={`splash-progress-bar ${phase >= 1 ? 'loading' : ''}`} />
+      </div>
+    </div>
+  )
+}
+
+/* ============================================================
    APP
 ============================================================ */
 export default function App() {
+  const [showSplash, setShowSplash] = useState(true)
+
   return (
     <>
+      {showSplash && <SplashScreen onComplete={() => setShowSplash(false)} />}
       <Navbar />
       <main>
         <Hero />
