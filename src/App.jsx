@@ -237,9 +237,9 @@ function Portfolio() {
               </div>
               <h3 style={{ fontSize: '1.25rem', marginBottom: '12px', color: 'var(--text-primary)' }}>{p.title}</h3>
               <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.6, marginBottom: '24px', flexGrow: 1 }}>{p.desc}</p>
-              <a href="#" style={{ color: 'white', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500, display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                View Project ↗
-              </a>
+              <span style={{ color: 'var(--text-muted)', fontSize: '0.8rem', fontWeight: 500, display: 'inline-flex', alignItems: 'center', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+                [ In Development ]
+              </span>
             </div>
           ))}
         </div>
