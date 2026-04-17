@@ -198,20 +198,47 @@ function About() {
 function Portfolio() {
   const ref = useScrollReveal()
 
+  const projects = [
+    {
+      title: "Clinic Booking Portal",
+      type: "Custom Web App",
+      desc: "A custom appointment system allowing patients to book, reschedule, and receive WhatsApp notifications automatically.",
+      status: "Concept Project"
+    },
+    {
+      title: "Local Retail Store",
+      type: "Ecommerce Store",
+      desc: "A fast, mobile-optimized Shopify store bringing a local brick-and-mortar business online with local delivery area restrictions.",
+      status: "Demo Project"
+    },
+    {
+      title: "Consulting Agency",
+      type: "Business Website",
+      desc: "A high-conversion landing page optimized to capture B2B leads directly into a CRM.",
+      status: "Concept Project"
+    }
+  ]
+
   return (
     <section id="portfolio" ref={ref}>
       <div className="container">
         <div className="section-header fade-up">
           <span className="section-label">Selected Work</span>
-          <h2>Curating my showcase.</h2>
-          <p>I am currently heads-down building a few exciting public projects that I can share here soon. Because much of my past client work is private, I'm keeping this space clean until the new public projects are ready.</p>
+          <h2>Proof is in the product.</h2>
+          <p>I build clean, functional, and fast digital experiences. Need to see more? I can build a custom demo for your specific business case.</p>
         </div>
         
-        <div style={{ background: 'transparent', border: '1px dashed var(--border)', padding: '60px 40px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }} className="fade-up delay-1">
-           <h3 style={{ marginBottom: '16px', fontSize: '1.25rem' }}>Need to see proof of quality right now?</h3>
-           <p style={{ color: 'var(--text-secondary)', marginBottom: '32px', maxWidth: '500px' }}>I completely understand. If you're looking to hire me, book a quick call below and I can walk you through some live systems and code architecture privately over a screen share.</p>
-           <a href="#contact" className="btn btn-ghost" style={{ padding: '12px 24px', fontSize: '0.9rem' }}>
-              Request Private Demo
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px' }} className="fade-up delay-1">
+          {projects.map((p, i) => (
+            <div key={i} style={{ background: 'var(--bg-elevated)', padding: '32px', borderRadius: '12px', border: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+                <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-muted)' }}>{p.type}</span>
+                <span style={{ fontSize: '0.75rem', padding: '4px 8px', background: 'var(--bg-offset)', borderRadius: '4px', color: 'var(--text-secondary)' }}>{p.status}</span>
+              </div>
+              <h3 style={{ fontSize: '1.25rem', marginBottom: '12px', color: 'var(--text-primary)' }}>{p.title}</h3>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.6, marginBottom: '24px', flexGrow: 1 }}>{p.desc}</p>
+              <a href="#" style={{ color: 'white', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500, display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                View Project ↗
            </a>
         </div>
       </div>
@@ -522,9 +549,9 @@ function Contact() {
               <p style={{ marginTop: '12px', fontSize: '0.85rem', color: 'var(--text-muted)' }}>Replies within 24 hours on business days.</p>
             </div>
             <div className="contact-methods">
-              <a href="mailto:hello@nimbact.com" className="contact-method">
+              <a href="mailto:nimbact@gmail.com" className="contact-method">
                 <span>Direct Email</span>
-                <strong>hello@nimbact.com</strong>
+                <strong>nimbact@gmail.com</strong>
               </a>
               <a href="https://wa.me/919074592275" target="_blank" rel="noopener noreferrer" className="contact-method">
                 <span>WhatsApp only</span>
