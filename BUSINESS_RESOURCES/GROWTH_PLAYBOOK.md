@@ -47,6 +47,16 @@
 2. **IP Clause**: Keep Nimbact work distinct from day job stack if possible.
 3. **Discretion**: If contract is strict, use WhatsApp/DM instead of public LinkedIn posts.
 
+## 4. The "Expert" Sales Hooks
+Use these data-backed "Hooks" to shift from a commodity developer to a strategic partner:
+
+### The "Kerala 4G" Reality Check
+- **Pitch**: *"Most websites in Kerala fail because they are built for office WiFi. In the real world, 4G in Kerala congested areas drops to 5-10 Mbps. My sites use Next-Gen compression (WebP/AVIF) to load in <3s even on a weak signal."*
+- **The Data**: 53% of mobile users abandon a site if it takes >3s. Standard sites are 2MB+; mine are <500KB.
+
+### The "No-Code" Exit Strategy
+- **Pitch**: *"Platforms like Wix are great until they aren't. You can't export your site from Wix. If you outgrow them, you lose everything. I build on open engines so you have 100% data portability."*
+
 ---
 
 > [!TIP]

@@ -52,9 +52,14 @@ Based on current benchmarks for **[Industry]**, this website is an investment in
 
 ### Next Steps to Start
 1.  **Review the terms**.
-2.  **Confirm your acceptance** via WhatsApp or Email.
+26.  **Maintain open communication** via WhatsApp or Email.
 3.  **Deposit the advance** to [UPI ID / Bank Details].
 4.  **Send the "Checklist" content** (Photos, Text, Logo).
+
+---
+
+### Disclaimer & Expectations
+*Nimbact provides the technical infrastructure, performance optimization, and conversion-focused design as described in this proposal. While we build with business growth in mind, final revenue and customer acquisition results depend on the client's business operations, service quality, and external marketing efforts. Our goal is to provide you with the best technical "engine" to support your growth.*
 
 ---
 > [!NOTE]

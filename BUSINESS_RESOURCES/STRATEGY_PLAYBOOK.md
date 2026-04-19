@@ -25,6 +25,12 @@
 | **Ecommerce (Shopify)** | ₹15,000 - ₹25,000 | ₹30,000 - ₹50,000 | ₹1.5 Lakhs+ |
 | **Custom App (MVP)** | ₹45,000 - ₹75,000 | ₹80,000 - ₹1.5 Lakhs | ₹4 Lakhs+ |
 
+### Conversion & Revenue Impact (Per 1k visitors)
+*Average impact of transitioning from a 'Cheap' site to a 'Professional' build.*
+- **Service Businesses**: 1.5% → 6.0% (4x increase in leads)
+- **E-commerce**: 1.0% → 4.5% (4.5x increase in sales)
+- **B2B / Consulting**: 2.0% → 8.0% (4x increase in high-intent leads)
+
 ### Plan Deliverables (What you give)
 
 | Plan | Pages | Key Features | Timeline |
@@ -59,6 +65,23 @@
 - **Market Price Tracker**: Highest priority for SEO. Create `/prices/kannur/fish` type pages.
 - **Dual-Feed Architecture**: Separate "Community" from "Verified Alerts."
 - **Bus Tracking**: Build only after reaching >1,000 daily active users to solve the "cold start" problem.
+
+### The "Renewal Shock" Table
+*Introductory rates are 3-5x cheaper than standard renewals. Warn clients early.*
+
+| Provider | Intro Rate | Renewal Rate | % Increase |
+| :--- | :--- | :--- | :--- |
+| **Hostinger** | ~$2.69/mo | ~$12.99/mo | **382%** |
+| **Bluehost** | ~$1.99/mo | ~$8.99/mo | **351%** |
+| **SiteGround** | ~$3.00/mo | ~$18.00/mo | **500%** |
+
+---
+
+## 5. Ethics & Business Disclaimers
+To maintain professional integrity and manage expectations:
+- **No Revenue Guarantees**: We providing the technical infrastructure (speed, SEO, UI). Final business growth depends on the client's operations and external marketing.
+- **ROI Bank Utility**: The ROI calculations (e.g., "5 patients") are **illustrative sales logic** designed to help clients understand value, not a contractual promise.
+- **Maintenance Transparency**: Always flag hosting "Renewal Shock" before the client buys, to prevent relationship friction later.
 
 ---
 

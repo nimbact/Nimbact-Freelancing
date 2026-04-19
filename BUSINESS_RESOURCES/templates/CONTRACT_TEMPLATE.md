@@ -1,46 +1,40 @@
-# Service Agreement — Nimbact
+# PROJECT CONTRACT: [Client Name]
 
-**Between**: [Your Name / Nimbact], hereafter "Developer"  
-**And**: [Client Name / Business], hereafter "Client"  
-**Dated**: [Date]
+**Service Provider**: Akshay (Nimbact)
+**Client**: [Client Name]
+**Project**: [Project Name]
+**Effective Date**: [Date]
 
 ---
 
 ### 1. Scope of Work
-Developer agrees to build a website for Client as per the **Project Proposal** dated [Date]. Any changes to the scope after the signing of this agreement will be quoted separately.
+As described in **Proposal #[ID]**. Any work outside this scope will be billed separately at ₹[Amount]/hour.
 
-### 2. Payment Terms
-- Client agrees to pay a total of **₹[Amount]**.
-- **50% Advance (Non-Refundable)** is due to start work.
-- **50% Balance** is due upon project completion and *before* final launch/handover of credentials.
-- All 3rd party costs (Domain, Hosting, Premium Plugins) are the sole responsibility of the Client.
+### 2. Timeline
+- **Start Date**: [Date]
+- **Estimated Launch**: [Date]
+- **Milestones**: [e.g., Design Approval, Final Build, Launch]
 
-### 3. Client Responsibility (Content)
-Work begins only after Client provides all necessary text, images, and logos. If Client delays content by more than [X] days, the project timeline will be adjusted accordingly.
+### 3. Payment Terms
+- **Total Investment**: ₹[Amount]
+- **Deposit**: 50% Upfront (Non-refundable after work begins).
+- **Final Payment**: 50% Payable upon completion of Phase 2, prior to live launch.
+- **Invoices**: All payments must be made against a valid invoice.
 
-### 4. Revisions
-- Included: **[2] rounds of revisions** after the first draft is delivered.
-- A "Revision" is a change to existing content or minor layout adjustments.
-- Design overhauls or new features are outside the scope of revisions and will be billed at an hourly rate of ₹1,000/hr.
+### 4. Intellectual Property & Ownership
+- **Assignment of Rights**: Upon receipt of final payment, Nimbact formally assigns and transfers all rights, title, and interest (including Copyright) in the final digital assets to the Client.
+- **Developer Attribution**: Nimbact reserves the right to display the project in its portfolio and marketing materials.
+- **Third-Party Assets**: Any third-party licenses (e.g., stock photos, font licenses) will be registered in the Client's name.
 
-### 5. Final Handover & Ownership
-- Upon final payment, the Developer will hand over all login credentials and source code to the Client.
-- Client receives full ownership of the website and its assets.
-- Developer reserves the right to display the project in their portfolio for marketing purposes unless otherwise agreed.
+### 5. Hosting & Domain
+- **Administrative Access**: All domain and hosting accounts will be registered using the Client's email/billing details to ensure the Client maintains 100% administrative control from Day 1.
+- **Renewal Responsibility**: The Client is responsible for all third-party hosting/domain renewal fees. Nimbact will warn the Client of "Renewal Shock" price jumps in writing.
 
-### 6. Termination & Refunds
-- If Client cancels the project after work has begun, the 50% advance is non-refundable.
-- If Developer cancels the project for any reason, the advance will be refunded to the Client in full.
-
----
-
-### Acceptance
-Client signature (or confirmation via "I Agree" in WhatsApp/Email) signifies acceptance of these terms.
-
-**Developer**: ____________________  
-**Client**: ____________________
+### 6. Termination
+This contract may be terminated by either party with 7 days' notice. Work completed up to that point will be billed pro-rata.
 
 ---
 
-> [!CAUTION]
-> **Why this matters**: This document prevents "Forever Projects." By defining revision limits and completion payments, you ensure you don't spend 3 months on a ₹5,000 project.
+**Signed (Nimbact)**: ____________________  **Date**: __________
+
+**Signed (Client)**: ____________________  **Date**: __________

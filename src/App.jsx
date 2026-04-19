@@ -460,60 +460,64 @@ function FAQ() {
 
   const items = [
     {
-      q: 'Will I own the domain, hosting, and website files?',
-      a: 'Yes — always. Everything is registered in your name. I set it all up and hand over full access cleanly at launch. You are never locked in.',
+      q: 'Will I own everything, or am I locked in?',
+      a: 'You own everything — always. Your domain, hosting, and source code are registered in your name/email. I set it all up and hand over full access at launch. No "hostage" situations, ever.',
     },
     {
-      q: 'Why not just use Wix, Squarespace, or an AI website builder?',
-      a: 'Those tools give you a generic template that looks like thousands of other sites. I build a custom asset designed for your specific customer and goal — with the right SEO structure, integrations, and conversion logic that drag-and-drop builders cannot handle. You are not paying for a website; you are paying for a 24/7 business tool.',
+      q: 'Why not just hire a cheap freelancer for ₹5,000?',
+      a: 'Cheap sites are built to look okay; professional sites are built for growth. A slow, unoptimized site can be a technical debt. I build high-performance assets designed with your business goals in mind. My focus is on creating a tool where even a small increase in customer engagement can help cover your technical setup costs.',
     },
     {
-      q: 'Do I need to provide all the content and photos?',
-      a: 'No. I can help organise and write basic content for your pages. For photos, I recommend your own images for authenticity, but I can use professional stock photos if needed.',
+      q: 'Wix and Squarespace are free — why pay for a developer?',
+      a: 'Proprietary builders have "Performance Ceilings." Critically, you cannot export a Wix site—if you outgrow them, you lose your work. I build on open engines with 100% data portability, ensuring you own your asset forever.',
     },
     {
-      q: 'How long does a typical project take?',
-      a: 'A Starter Website typically takes 5 business days. A Growth Website takes around 2 weeks. Custom apps are scoped individually. Timelines are agreed before work begins.',
+      q: 'Are there hidden costs after I pay you?',
+      a: 'I am 100% transparent. Beyond my fee, you pay for your Domain and Hosting. I’ll warn you upfront about "Renewal Shock"—introductory hosting rates often jump 300% (e.g., from $2.99 to $12.99) after year one. I help you plan so there are zero surprises.',
     },
     {
-      q: 'What if I already have a website but it looks outdated?',
-      a: 'A redesign or rebuild is a common project type. I will review your current site and recommend the most practical approach — whether that is a redesign on the same platform or a clean rebuild.',
+      q: 'Will my site work on slow 4G internet?',
+      a: 'Yes. Most 4G in Kerala congested areas drops to 5-10 Mbps. I use Next-Gen compression (WebP/AVIF) to keep sites under 500KB, ensuring they load in <3s even on a weak signal in the middle of a crowd. Slow sites lose 50% of traffic; mine don’t.',
     },
     {
-      q: 'Do you offer payment in milestones?',
-      a: 'Yes. Standard projects are 50% upfront and 50% before launch. For larger builds, a 40/40/20 milestone model is available.',
+      q: 'How long until I see a return on my investment?',
+      a: 'Websites take time to rank on Google, but my "WhatsApp-First" strategies often see results in week one. We focus on getting people into a conversation with you as fast as possible.',
     },
     {
-      q: 'Can you help with WhatsApp-first businesses?',
-      a: 'Absolutely. WhatsApp integration — click-to-chat buttons, auto-replies, and lead routing — is a standard feature I include for most local business websites.',
-    },
-    {
-      q: 'What happens after the website launches?',
-      a: `I offer monthly maintenance retainers starting at ₹2,000/month. This covers hosting management, software updates, security backups, and minor content edits. If you just need occasional help, I'm also available on an hourly basis.`,
+      q: 'What happens if I need a small change later?',
+      a: 'If you are on WordPress/Shopify, I’ll teach you how to do it yourself. If you need me, I offer monthly maintenance retainers or simple hourly fixes. I won’t disappear after the site goes live.',
     },
   ]
 
   return (
     <section id="faq" ref={ref} style={{ background: 'var(--bg-offset)' }}>
       <div className="container">
-        <div className="section-header fade-up">
-          <span className="section-label">FAQ</span>
-          <h2>Common questions, honest answers.</h2>
-        </div>
-        <div className="faq-list fade-up delay-1">
-          {items.map((item, i) => (
-            <div key={i} className={`faq-item ${open === i ? 'open' : ''}`}>
-              <button className="faq-question" onClick={() => setOpen(open === i ? null : i)}>
-                <span>{item.q}</span>
-                <span className="faq-icon">{open === i ? <IconMinus /> : <IconPlus />}</span>
-              </button>
-              {open === i && (
-                <div className="faq-answer">
-                  <p>{item.a}</p>
-                </div>
-              )}
+        <div className="faq-grid">
+          <div className="faq-intro fade-up">
+            <span className="section-label">Common Questions</span>
+            <h2>Honest answers for business owners.</h2>
+            <p className="faq-subtext">No jargon. No hidden clauses. Just the information you need to make a solid business decision.</p>
+            <div className="faq-cta">
+               <p>Still have a specific question?</p>
+               <a href="#contact" className="text-link">Ask me directly ↗</a>
             </div>
-          ))}
+          </div>
+          
+          <div className="faq-list fade-up delay-1">
+            {items.map((item, i) => (
+              <div key={i} className={`faq-item ${open === i ? 'open' : ''}`}>
+                <button className="faq-question" onClick={() => setOpen(open === i ? null : i)}>
+                  <span>{item.q}</span>
+                  <span className="faq-icon">{open === i ? <IconMinus /> : <IconPlus />}</span>
+                </button>
+                <div className={`faq-collapse ${open === i ? 'is-open' : ''}`}>
+                  <div className="faq-answer">
+                    <p>{item.a}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -650,7 +654,6 @@ function Footer() {
             <a href="#pricing">Pricing</a>
             <a href="#contact">Contact</a>
             <a href="https://www.instagram.com/nimbact/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-muted)' }}>Instagram</a>
-            <a href="#" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-muted)' }}>GitHub</a>
           </div>
         </div>
         <div className="footer-bottom">
