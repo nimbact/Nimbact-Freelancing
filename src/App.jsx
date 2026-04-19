@@ -107,24 +107,28 @@ function Hero() {
       </div>
       <div className="container">
         <div className="hero-content">
-          <h1 className="hero-title fade-up">
+          <div className="availability-badge fade-up">
+            <span className="availability-dot"></span>
+            {`Available for new projects in ${new Date().toLocaleString('default', { month: 'long' })}`}
+          </div>
+          <h1 className="hero-title fade-up delay-1">
             Websites and web apps that help small businesses <span>get more leads, look credible, and launch faster.</span>
           </h1>
-          <p className="hero-subtitle fade-up delay-1">
-            Built by a solo full-stack developer in Kerala. Direct communication, clear pricing, and practical execution — from first call to launch day.
+          <p className="hero-subtitle fade-up delay-2">
+            A founder-led web studio in Kerala. No project managers, no jargon — just direct communication and practical execution from first call to launch day.
           </p>
-          <div className="hero-ctas fade-up delay-2">
+          <div className="hero-ctas fade-up delay-3">
             <a href="#contact" className="btn btn-primary"
                onClick={e => { e.preventDefault(); document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' }) }}>
               Talk About Your Project
             </a>
-            <a href="#about" className="btn btn-ghost"
-               onClick={e => { e.preventDefault(); document.querySelector('#about').scrollIntoView({ behavior: 'smooth' }) }}>
-              Meet the Developer
+            <a href="#portfolio" className="btn btn-ghost"
+               onClick={e => { e.preventDefault(); document.querySelector('#portfolio').scrollIntoView({ behavior: 'smooth' }) }}>
+              View Sample Systems
             </a>
           </div>
           <p className="hero-proof fade-up delay-3">
-            Replies within 24 hours &nbsp;·&nbsp; Built by one developer &nbsp;·&nbsp; Full ownership included
+            Replies within 24 hours &nbsp;·&nbsp; Build by one developer &nbsp;·&nbsp; Full ownership included
           </p>
         </div>
       </div>
@@ -152,24 +156,22 @@ function About() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '60px', alignItems: 'center' }}>
 
           <div className="fade-up" style={{ position: 'relative' }}>
-             <div style={{ width: '100%', maxWidth: '400px', aspectRatio: '1/1', background: 'var(--bg-elevated)', borderRadius: '12px', border: '1px solid var(--border-color)', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-               {/* Replace this div with a real <img src="/founder.jpg" /> once you have a photo */}
-               <span style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>[ Your Photo Here ]</span>
+             <div style={{ width: '100%', maxWidth: '400px', aspectRatio: '1/1', background: 'var(--bg-elevated)', borderRadius: '12px', border: '1px solid var(--border-color)', overflow: 'hidden' }}>
+               <img src="/founder.png" alt="Akshay - Founder of Nimbact" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
              </div>
              <div style={{ display: 'flex', gap: '16px', marginTop: '24px' }}>
-                <a href="#" style={{ color: 'var(--text-primary)', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500 }}>LinkedIn ↗</a>
-                <a href="#" style={{ color: 'var(--text-primary)', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500 }}>GitHub ↗</a>
+                <a href="https://www.instagram.com/nimbact/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-primary)', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500 }}>Instagram ↗</a>
              </div>
           </div>
 
           <div className="fade-up delay-1">
             <span className="section-label">The Founder</span>
-            <h2 style={{ fontSize: '2rem', marginBottom: '24px' }}>Hi, I'm Akshay. I build businesses, not just websites.</h2>
+            <h2 style={{ fontSize: '2rem', marginBottom: '24px' }}>Hi, I'm Akshay. I build websites that build businesses.</h2>
             <p style={{ marginBottom: '20px' }}>
-              I noticed a gap in the market: big agencies are too slow and expensive, while freelancers can be unreliable. I bridge that gap. Nimbact is a founder-led web studio based right here in Kerala — I approach every project with the same depth and accountability you'd expect from an experienced engineer, combined with the personal attention of a consultant.
+              I work directly with businesses to build websites and web systems that help them look credible, generate leads, and grow online. Nimbact is a founder-led web studio based in Kerala — I approach every project with the accountability of an experienced engineer, combined with the personal attention of a consultant.
             </p>
             <p style={{ marginBottom: '20px' }}>
-              When you hire Nimbact, you are not getting a project manager who passes messages to a dev team. You get me — directly. I ask "how does this make your business money?" before I write a single line of code.
+              When you hire Nimbact, you are not getting a project manager who passes messages to a dev team. You get me — directly. I focus on business outcomes, leads, and trust — ensuring every line of code serves your bottom line. No middle layers, no jargon, just practical execution.
             </p>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem' }}>
               Available during IST business hours. Fluent in English, Malayalam, and Hindi.
@@ -198,20 +200,65 @@ function About() {
 function Portfolio() {
   const ref = useScrollReveal()
 
+  const projects = [
+    {
+      title: 'Dental Practice System',
+      description: 'A conversion-focused system for a modern clinic, featuring automated booking and trust-building patient journeys.',
+      tags: ['Design System', 'Lead Generation', 'UX Design'],
+      image: null
+    },
+    {
+      title: 'The Orivon: Luxury Retail Engine',
+      description: 'A premium minimalist Shopify system designed for high-end lifestyle essentials. Focuses on exclusive pre-launch lead generation and a sophisticated brand aesthetic.',
+      tags: ['Shopify', 'Minimalist UI', 'Premium Brand Architecture'],
+      image: '/orivon.png'
+    },
+    {
+      title: 'Restaurant Order Engine',
+      description: 'An elegant menu and ordering system for local brands, focusing on operational efficiency and speed.',
+      tags: ['Custom UI', 'Fast Performance', 'System Architecture'],
+      image: null
+    }
+  ]
+
   return (
     <section id="portfolio" ref={ref}>
       <div className="container">
         <div className="section-header fade-up">
-          <span className="section-label">Selected Work</span>
-          <h2>Portfolio in progress.</h2>
-          <p>I am currently building out three comprehensive demo projects to showcase my architecture and UI capabilities. They will be live here shortly.</p>
+          <span className="section-label">Standards of Architecture</span>
+          <h2>Selected sample projects.</h2>
+          <p>Demonstrating professional custom layouts, conversion-focused structures, and high-performance builds. These systems showcase the Nimbact quality standard.</p>
         </div>
         
-        <div style={{ background: 'transparent', border: '1px dashed var(--border)', padding: '60px 40px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }} className="fade-up delay-1">
-           <h3 style={{ marginBottom: '16px', fontSize: '1.25rem' }}>Need to see my capabilities right now?</h3>
-           <p style={{ color: 'var(--text-secondary)', marginBottom: '32px', maxWidth: '500px' }}>Skip the wait. Book a quick 15-minute call and I will happily walk you through live developmental systems and custom code architecture privately over a screen share.</p>
-           <a href="#contact" className="btn btn-ghost" style={{ padding: '12px 24px', fontSize: '0.9rem' }}>
-              Request Private Demo
+        <div className="work-grid fade-up delay-1">
+          {projects.map((p, i) => (
+            <div key={i} className="work-item">
+              <div className={`work-image ${!p.image ? 'is-development' : ''}`}>
+                {p.image ? (
+                  <img src={p.image} alt={p.title} />
+                ) : (
+                  <div className="development-placeholder">
+                    <span>Architectural Preview</span>
+                    <small>Under Development</small>
+                  </div>
+                )}
+              </div>
+              <div className="work-info">
+                <div className="work-tags">
+                  {p.tags.map(t => <span key={t} className="work-tag">{t}</span>)}
+                </div>
+                <h3 style={{ marginTop: '16px' }}>{p.title}</h3>
+                <p>{p.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div style={{ marginTop: '60px', background: 'var(--bg-offset)', border: '1px solid var(--border)', padding: '40px', textAlign: 'center' }} className="fade-up delay-2">
+           <h3 style={{ marginBottom: '12px' }}>Need a specific custom system built?</h3>
+           <p style={{ color: 'var(--text-secondary)', marginBottom: '24px', maxWidth: '600px', margin: '0 auto 24px' }}>I specialize in building custom MVPs and business tools tailored to your unique workflow. Let's talk about your specific needs.</p>
+           <a href="#contact" className="btn btn-primary">
+              Discuss Your Requirements
            </a>
         </div>
       </div>
@@ -229,21 +276,21 @@ function Services() {
   const services = [
     {
       icon: <IconGlobe />,
-      title: 'Business Websites',
-      desc: 'Clean, fast websites for clinics, gyms, shops, consultants, and service businesses. Designed to generate calls, WhatsApp inquiries, and trust.',
-      list: ['Mobile-first, fast loading', 'WhatsApp quick-contact button', 'Basic SEO setup', 'Lead capture form'],
+      title: 'Websites That Generate Leads',
+      desc: 'Clean, fast websites for clinics, gyms, and local brands. Designed to convert visitors into calls, WhatsApp inquiries, and trust.',
+      list: ['WhatsApp conversion tracking', 'F-pattern lead layouts', 'Google Maps & Reviews setup', 'High-performance mobile UI'],
     },
     {
       icon: <IconStore />,
-      title: 'Ecommerce Stores',
-      desc: 'Online stores built to sell — using Shopify or WooCommerce. I handle the full setup from products to payment gateway.',
-      list: ['Shopify & WooCommerce', 'Payment integrations (Razorpay, Stripe)', 'Mobile-first shopping experience', 'Inventory & order management'],
+      title: 'Ecommerce Stores That Sell',
+      desc: 'Online stores built for conversion. I focus on abandoned cart recovery, product SEO, and secure payment flows.',
+      list: ['Shopify & WooCommerce setup', 'Upsell & bundling systems', 'Abandoned cart recovery', 'Advanced product SEO'],
     },
     {
       icon: <IconCode />,
-      title: 'Custom Web Apps & MVPs',
-      desc: 'Bespoke MERN stack applications when templates are not enough — dashboards, booking systems, startup MVPs, and internal tools.',
-      list: ['Admin dashboards & portals', 'Booking & scheduling systems', 'User authentication & workflows', 'API development'],
+      title: 'Custom Systems That Save Time',
+      desc: 'Internal tools and MVPs designed to automate your business. Dashboards, staff portals, and custom CRM systems.',
+      list: ['Custom staff & admin panels', 'Automated booking systems', 'Role-based access controls', 'Scalable MERN architecture'],
     }
   ]
 
@@ -279,10 +326,10 @@ function Process() {
   const ref = useScrollReveal()
 
   const steps = [
-    { num: '01', title: 'Discovery Call',  desc: `We talk through your business, your goals, and what you actually need. I'll tell you honestly if I can help and roughly how much it'll cost.` },
-    { num: '02', title: 'Planning',         desc: 'I pick the right platform (WordPress, Shopify, Next.js, or custom MERN) and lay out the structure and timeline before any coding begins.' },
-    { num: '03', title: 'Development',      desc: 'Fast, efficient building with regular updates directly from me. Fewer handoffs means fewer delays and fewer miscommunications.' },
-    { num: '04', title: 'Launch & Handoff', desc: 'Testing, speed optimisation, and going live on your domain. You receive full access to all files and accounts — everything is in your name.' },
+    { num: '01', title: 'Discovery Call',  desc: `We talk through your business, your goals, and what you actually need. I'll provide a written Project Proposal if I can help.` },
+    { num: '02', title: 'Scope & Planning', desc: 'Secure the roadmap with a signed Service Agreement. I pick the right platform (WordPress, Shopify, or Next.js) for your specific goal.' },
+    { num: '03', title: 'Development',      desc: 'Fast, efficient building with regular updates directly from me. Fewer handoffs means fewer delays and zero miscommunications.' },
+    { num: '04', title: 'Secure Handoff',   desc: 'Final testing, payments, and a secure credential transfer. You receive full ownership of all hosting, domain, and source code.' },
   ]
 
   return (
@@ -316,23 +363,24 @@ function Packages() {
   const packages = [
     {
       name: 'Starter Website',
-      price: 'from ₹15,000',
-      desc: 'For local shops, consultants, tuition centers, and service providers needing a fast, professional online presence.',
-      features: ['3–5 page website', 'Mobile responsive', 'WhatsApp contact button', 'Basic SEO setup', 'Typically live in 5 business days'],
+      price: 'from ₹12,000',
+      desc: 'For local brands needing a fast, professional online presence built to generate inquiries and build trust.',
+      features: ['Lead-focused 3–5 pages', 'WhatsApp conversion button', 'Google Maps & Reviews', 'Mobile performance audit', 'Live in 5 business days'],
       popular: false,
+      tag: 'Limited Early Rate: ₹5,000'
     },
     {
       name: 'Growth Website',
-      price: 'from ₹30,000',
-      desc: 'For established clinics, gyms, and real estate firms that want lead inquiries, stronger branding, and analytics.',
-      features: ['Lead capture & inquiry forms', 'Custom branding & design', 'Performance optimisation', 'Analytics setup', 'Typically live in 2 weeks'],
+      price: 'Typical invest: ₹25k–₹45k',
+      desc: 'For established firms that want high-volume leads, stronger branding, and measurable business growth.',
+      features: ['Professional custom layouts', 'Lead capture & CRM sync', 'Advanced SEO & Analytics', 'Monthly conversion reporting', 'Typically live in 2 weeks'],
       popular: true,
     },
     {
-      name: 'Custom Web App / MVP',
+      name: 'Custom System / MVP',
       price: 'from ₹60,000',
-      desc: 'For startup founders needing a software MVP, or businesses requiring booking systems, admin dashboards, or integrations.',
-      features: ['Full MERN stack development', 'Admin dashboard / portals', 'User registration & auth', 'API integrations', 'Timeline scoped to project'],
+      desc: 'For founders needing a scalable software MVP, or businesses requiring digital systems to automate operations.',
+      features: ['Full MERN stack build', 'Staff & Admin dashboards', 'User workflow automation', 'API & Tools integration', 'Timeline scoped to results'],
       popular: false,
     },
   ]
@@ -357,6 +405,7 @@ function Packages() {
           {packages.map((pkg, i) => (
             <div key={i} className="package-card"
                  style={pkg.popular ? { borderColor: 'var(--text-primary)' } : {}}>
+              {pkg.tag && <div className="package-tag">{pkg.tag}</div>}
               <h3 className="package-name">{pkg.name}</h3>
               <div className="package-price">{pkg.price}</div>
               <p className="package-desc">{pkg.desc}</p>
@@ -600,7 +649,7 @@ function Footer() {
             <a href="#about">About</a>
             <a href="#pricing">Pricing</a>
             <a href="#contact">Contact</a>
-            <a href="#" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-muted)' }}>LinkedIn</a>
+            <a href="https://www.instagram.com/nimbact/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-muted)' }}>Instagram</a>
             <a href="#" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-muted)' }}>GitHub</a>
           </div>
         </div>
