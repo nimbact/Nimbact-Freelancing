@@ -112,7 +112,7 @@ function Hero() {
             {`Available for new projects in ${new Date().toLocaleString('default', { month: 'long' })}`}
           </div>
           <h1 className="hero-title fade-up delay-1">
-            Websites and web apps that help small businesses <span>get more leads, look credible, and launch faster.</span>
+            Websites and web apps <span>designed to help businesses capture leads and build professional credibility.</span>
           </h1>
           <p className="hero-subtitle fade-up delay-2">
             A founder-led web studio in Kerala. No project managers, no jargon — just direct communication and practical execution from first call to launch day.
@@ -171,7 +171,7 @@ function About() {
               I work directly with businesses to build websites and web systems that help them look credible, generate leads, and grow online. Nimbact is a founder-led web studio based in Kerala — I approach every project with the accountability of an experienced engineer, combined with the personal attention of a consultant.
             </p>
             <p style={{ marginBottom: '20px' }}>
-              When you hire Nimbact, you are not getting a project manager who passes messages to a dev team. You get me — directly. I focus on business outcomes, leads, and trust — ensuring every line of code serves your bottom line. No middle layers, no jargon, just practical execution.
+              When you hire Nimbact, you are not getting a project manager who passes messages to a dev team. You get me — directly. I align every technical choice with your specific business goals — ensuring your digital infrastructure is professional, fast, and reliable. No middle layers, no jargon, just practical execution.
             </p>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem' }}>
               Available during IST business hours. Fluent in English, Malayalam, and Hindi.
@@ -380,7 +380,7 @@ function Packages() {
       name: 'Custom System / MVP',
       price: 'from ₹60,000',
       desc: 'For founders needing a scalable software MVP, or businesses requiring digital systems to automate operations.',
-      features: ['Full MERN stack build', 'Staff & Admin dashboards', 'User workflow automation', 'API & Tools integration', 'Timeline scoped to results'],
+      features: ['Full MERN stack build', 'Staff & Admin dashboards', 'User workflow automation', 'API & Tools integration', 'Timeline scoped to complexity'],
       popular: false,
     },
   ]
@@ -429,7 +429,7 @@ function Packages() {
         </div>
 
         <div className="promise-box fade-up delay-3">
-          <h3 style={{ marginBottom: '24px', fontWeight: 400 }}>The Nimbact Promise</h3>
+          <h3 style={{ marginBottom: '24px', fontWeight: 400 }}>Transparency & Control Commitment</h3>
           <div className="promise-grid">
             {promise.map((p, i) => (
               <div key={i} className="promise-item">
