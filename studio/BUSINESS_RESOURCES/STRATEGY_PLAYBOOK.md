@@ -25,11 +25,11 @@
 | **Ecommerce (Shopify)** | ₹15,000 - ₹25,000 | ₹30,000 - ₹50,000 | ₹1.5 Lakhs+ |
 | **Custom App (MVP)** | ₹45,000 - ₹75,000 | ₹80,000 - ₹1.5 Lakhs | ₹4 Lakhs+ |
 
-### Conversion & Revenue Impact (Per 1k visitors)
-*Average impact of transitioning from a 'Cheap' site to a 'Professional' build.*
-- **Service Businesses**: 1.5% → 6.0% (4x increase in leads)
-- **E-commerce**: 1.0% → 4.5% (4.5x increase in sales)
-- **B2B / Consulting**: 2.0% → 8.0% (4x increase in high-intent leads)
+### Illustrative Conversion & Revenue Impact
+*Representative benchmarks of transitioning from a 'Cheap' site to a 'Professional' build. Note: These are industry standard benchmarks, not contractual guarantees. Final results depend entirely on client operations and market conditions.*
+- **Service Businesses**: Potential 1.5% → 6.0% (4x baseline improvement in lead capture)
+- **E-commerce**: Potential 1.0% → 4.5% (4.5x baseline improvement in sales flow)
+- **B2B / Consulting**: Potential 2.0% → 8.0% (4x baseline improvement in high-intent capture)
 
 ### Plan Deliverables (What you give)
 
@@ -39,11 +39,11 @@
 | **Growth** | 6 - 10 | Google Analytics, SEO Advanced, Custom Forms | ~2 Weeks |
 | **Custom (MVP)** | Any | User Dashboard, Custom DB, MERN Stack | Per Project |
 
-### The "Revenue-Driven" ROI Bank
-*Use these "Break-even" calculations to justify your prices:*
-- **Clinics**: "5 New Patients pays for the site."
-- **Restaurants**: "One Festival Peak pays for the site."
-- **Gyms**: "Just 2 Annual Memberships covers this investment."
+### The "Path to Cost Recovery" Logic
+*Use these calculations to help clients visualize the potential break-even point. Ensure the client understands these are projections based on stable conversion, not a guarantee of sales:*
+- **Clinics**: "5 New Patients typically offsets the technical investment."
+- **Restaurants**: "Peak period optimization can help recover the cost via online discovery."
+- **Gyms**: "Securing just 2 Annual Memberships through the new funnel can cover the build."
 
 ---
 

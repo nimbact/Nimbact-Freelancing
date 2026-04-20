@@ -501,7 +501,7 @@ function FAQ() {
     },
     {
       q: 'How long until I see a return on my investment?',
-      a: 'Websites take time to rank on Google, but my "WhatsApp-First" strategies often see results in week one. We focus on getting people into a conversation with you as fast as possible.',
+      a: 'Websites take time to rank organically, but we focus on "WhatsApp-First" strategies to ensure that once a visitor finds you, they have the easiest possible path to starting a conversation. Our goal is to reduce technical friction, so you can focus on converting the leads that arrive.',
     },
     {
       q: 'What happens if I need a small change later?',

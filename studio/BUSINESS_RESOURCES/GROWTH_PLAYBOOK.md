@@ -9,10 +9,10 @@
 - **The Goal**: Not money, but **Proof**. Get 3 real testimonials fast.
 - **The Pitch**: *"I'm launching my studio platform and taking 3 local businesses as 'Founding Clients' at a 40% discount in exchange for a video testimonial."*
 
-### Sector-Specific Pitch Bullets (ROI Logic)
-- **Clinics**: *"If this site brings in just 5 specialized patients, it has paid for itself."*
-- **Restaurants**: *"Convert just 20 searches into visits, and you've recovered the cost in profit."*
-- **Gyms/Salons**: *"Just two annual memberships covers this entire investment."*
+### Sector-Specific Pitch Logic (Cost Recovery)
+- **Clinics**: *"Our goal is to create a system where securing just 5 new patients can help offset your entire initial technical investment."*
+- **Restaurants**: *"By optimizing for mobile discovery, even a small increase in foot traffic during peak periods can help you recover the cost of the build."*
+- **Gyms/Salons**: *"If the new funnel captures just two annual memberships, you've effectively covered the cost of this digital asset."*
 
 ---
 
@@ -33,12 +33,12 @@
 ## 3. High-Conversion Scripts
 
 ### The "Diagnostic" Discovery (Soft Sell)
-1. *"Tell me a bit about your business goals for this site?"*
-2. *"Who are your customers, and what do they currently do when they find you?"*
-3. *"Based on that, I'd recommend [Solution]. It pays for itself once we get [X] new customers."*
+1. *"What are the specific business goals you want this site to address?"*
+2. *"Who are your customers, and what is the biggest friction point they face right now?"*
+3. *"Based on that, I'd recommend [Solution]. It creates a clear path to cost-recovery once we secure [X] new interactions."*
 
 ### The DM Outreach (Personal)
-> *"Hi [Name], I noticed your business [Name] doesn't have a mobile-friendly site yet. I'm building my studio portfolio and taking on 3 'Founding Clients' at a special rate this month. Would you be open to a 5-min walk-through of how a site could pay for itself?"*
+> *"Hi [Name], I noticed your business [Name] doesn't have a mobile-optimized site yet. I'm building my studio portfolio and taking on 3 'Founding Clients' at a special rate this month. Would you be open to a 5-min walk-through of the technical benchmarks we can achieve together?"*
 
 ---
 
