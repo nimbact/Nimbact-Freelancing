@@ -142,50 +142,49 @@ function Hero() {
 function About() {
   const ref = useScrollReveal()
 
-  const reasons = [
-    'You work directly with me — not a project manager',
-    'Faster turnaround than traditional agencies',
-    'Transparent, package-based pricing — no surprises',
-    'I focus on business outcomes, not just writing code',
-    'Practical support after launch, not just handoff',
+  const standards = [
+    'Direct Access — No project managers. You talk to the engineer.',
+    'Performance First — No heavy themes or bloat. Just speed.',
+    'Full Ownership — You own your domain, hosting, and code.',
+    'Fast Execution — Practical builds delivered without agency lag.',
   ]
 
   return (
-    <section id="about" ref={ref} style={{ background: 'var(--bg-offset)', padding: '100px 0' }}>
+    <section id="about" ref={ref} style={{ background: 'var(--bg-offset)', padding: '80px 0' }}>
       <div className="container">
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '60px', alignItems: 'center' }}>
 
           <div className="fade-up" style={{ position: 'relative' }}>
-             <div style={{ width: '100%', maxWidth: '400px', aspectRatio: '1/1', background: 'var(--bg-elevated)', borderRadius: '12px', border: '1px solid var(--border-color)', overflow: 'hidden' }}>
-               <img src="/founder.png" alt="Akshay - Founder of Nimbact" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+             <div style={{ width: '100%', maxWidth: '380px', aspectRatio: '1/1', background: 'var(--bg-elevated)', borderRadius: '12px', border: '1px solid var(--border-color)', overflow: 'hidden' }}>
+               <img src="/founder.png" alt="Akshay - Principal at Nimbact" style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(1) contrast(1.1)' }} />
              </div>
-             <div style={{ display: 'flex', gap: '16px', marginTop: '24px' }}>
-                <a href="https://www.instagram.com/nimbact/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-primary)', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500 }}>Instagram ↗</a>
+             <div style={{ display: 'flex', gap: '16px', marginTop: '20px' }}>
+                <a href="https://www.instagram.com/nimbact/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-primary)', textDecoration: 'none', fontSize: '0.85rem', fontWeight: 500, opacity: 0.8 }}>Follow the journey ↗</a>
              </div>
           </div>
 
           <div className="fade-up delay-1">
             <span className="section-label">The Founder</span>
-            <h2 style={{ fontSize: '2rem', marginBottom: '24px' }}>Hi, I'm Akshay. I build websites that build businesses.</h2>
-            <p style={{ marginBottom: '20px' }}>
-              I work directly with businesses to build websites and web systems that help them look credible, generate leads, and grow online. Nimbact is a founder-led web studio based in Kerala — I approach every project with the accountability of an experienced engineer, combined with the personal attention of a consultant.
+            <h2 style={{ fontSize: '1.75rem', marginBottom: '20px' }}>High-performance sites. <br/>Zero middle-men.</h2>
+            <p style={{ marginBottom: '16px', fontSize: '1rem', lineHeight: '1.6' }}>
+              I'm Akshay. I build digital systems for businesses that value speed and direct communication. When you hire Nimbact, you aren't paying for agency overhead — you're paying for an engineer's accountability. 
             </p>
-            <p style={{ marginBottom: '20px' }}>
-              When you hire Nimbact, you are not getting a project manager who passes messages to a dev team. You get me — directly. I align every technical choice with your specific business goals — ensuring your digital infrastructure is professional, fast, and reliable. No middle layers, no jargon, just practical execution.
+            <p style={{ marginBottom: '24px', fontSize: '0.95rem', color: 'var(--text-secondary)' }}>
+              From initial discovery to launch day, I align every technical choice with your specific business goals. No jargon, just results.
             </p>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem' }}>
-              Available during IST business hours. Fluent in English, Malayalam, and Hindi.
-            </p>
-
-            <span className="section-label" style={{ marginTop: '40px' }}>Why Work With Me</span>
-            <ul style={{ listStyle: 'none', padding: 0, marginBottom: '0' }}>
-              {reasons.map((r, i) => (
-                <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', marginBottom: '16px', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
-                  <span style={{ color: 'var(--text-primary)', marginTop: '1px', flexShrink: 0 }}><IconCheck /></span>
-                  {r}
+            
+            <ul style={{ listStyle: 'none', padding: 0, marginBottom: '24px' }}>
+              {standards.map((s, i) => (
+                <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', marginBottom: '14px', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
+                  <span style={{ color: 'var(--text-primary)', marginTop: '2px', flexShrink: 0 }}><IconCheck /></span>
+                  {s}
                 </li>
               ))}
             </ul>
+
+            <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', paddingTop: '16px', borderTop: '1px solid var(--border-color)' }}>
+              Available IST hours · En / Ml / Hi
+            </div>
           </div>
 
         </div>
@@ -203,7 +202,7 @@ function Portfolio() {
   const projects = [
     {
       title: 'Sunrise Dental Clinic',
-      description: 'A high-authority medical landing page optimized for Kerala 4G networks. Features glassmorphic trust architecture, direct WhatsApp booking, and ISO-certified credibility markers.',
+      description: 'A high-authority medical landing page optimized for instant load speeds. Features glassmorphic trust architecture, direct WhatsApp booking, and ISO-certified credibility markers.',
       tags: ['Healthcare', 'WhatsApp Lead Gen', 'Performance UI'],
       image: '/dental.png',
       link: 'https://sunrise-dental-two.vercel.app/'
@@ -297,8 +296,8 @@ function Services() {
     {
       icon: <IconGlobe />,
       title: 'Performance Websites',
-      desc: 'Clean, fast websites for clinics, gyms, and service brands. Engineered for Kerala 4G networks to ensure you never lose a customer to slow loading.',
-      list: ['WhatsApp lead integration', 'Kerala 4G speed optimization', 'Local SEO & Google Maps', 'Mobile-first conversion design'],
+      desc: 'Clean, fast websites for clinics, gyms, and service brands. Engineered for performance to ensure you never lose a mobile customer to slow loading.',
+      list: ['WhatsApp lead integration', 'Multi-device speed optimization', 'Local SEO & Google Maps', 'Mobile-first conversion design'],
     },
     {
       icon: <IconStore />,
