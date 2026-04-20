@@ -203,21 +203,24 @@ function Portfolio() {
   const projects = [
     {
       title: 'Sunrise Dental Clinic',
-      description: 'A high-authority medical landing page built for trust and patient conversion. Features appointment CTAs and clinic credibility blocks.',
-      tags: ['Healthcare', 'Lead Gen', 'Trust Architecture'],
-      image: '/dental.png'
+      description: 'A high-authority medical landing page optimized for Kerala 4G networks. Features glassmorphic trust architecture, direct WhatsApp booking, and ISO-certified credibility markers.',
+      tags: ['Healthcare', 'WhatsApp Lead Gen', 'Performance UI'],
+      image: '/dental.png',
+      link: 'https://sunrise-dental-two.vercel.app/'
     },
     {
       title: 'The Orivon: Luxury Retail Engine',
       description: 'A premium minimalist Shopify system designed for high-end lifestyle essentials. Focuses on exclusive pre-launch lead generation and a sophisticated brand aesthetic.',
       tags: ['Shopify', 'Minimalist UI', 'Premium Brand Architecture'],
-      image: '/orivon.png'
+      image: '/orivon.png',
+      link: 'https://theorivon.com/'
     },
     {
       title: 'Iron Forge Gym',
-      description: 'A high-energy fitness platform built to turn visitors into members. Optimized for mobile discovery and local search intent.',
-      tags: ['Fitness', 'Membership Logic', 'Dark Mode UI'],
-      image: '/gym.png'
+      description: 'A high-energy industrial fitness platform with fluid Bebas Neue typography and membership logic. Built for mobile discovery with automated 1-day pass conversion.',
+      tags: ['Fitness', 'Membership Systems', 'Industrial Aesthetic'],
+      image: '/gym.png',
+      link: 'https://ironforge-gym-delta.vercel.app/'
     }
   ]
 
@@ -249,6 +252,23 @@ function Portfolio() {
                 </div>
                 <h3 style={{ marginTop: '16px' }}>{p.title}</h3>
                 <p>{p.description}</p>
+                {p.link && (
+                  <a href={p.link} target="_blank" rel="noopener noreferrer" 
+                     style={{ 
+                       display: 'inline-flex', 
+                       alignItems: 'center', 
+                       gap: '6px', 
+                       marginTop: '16px', 
+                       fontSize: '0.85rem', 
+                       fontWeight: 600, 
+                       color: 'var(--text-primary)',
+                       textDecoration: 'none',
+                       borderBottom: '1px solid var(--text-primary)',
+                       paddingBottom: '2px'
+                     }}>
+                    View Live ↗
+                  </a>
+                )}
               </div>
             </div>
           ))}

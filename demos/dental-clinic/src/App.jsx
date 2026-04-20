@@ -60,7 +60,7 @@ function App() {
       <nav className={scrolled ? 'nav scrolled' : 'nav'}>
         <div className="nav-inner container">
           <a href="#" className="logo" onClick={() => setIsMenuOpen(false)}>
-            <span className="logo-mark">☀</span> Sunrise Dental
+            Sunrise Dental
           </a>
 
           <div className={`nav-links ${isMenuOpen ? 'open' : ''}`}>
@@ -123,7 +123,7 @@ function App() {
               <div className="hero-img-frame">
                 <img src="/hero-lifestyle.png" alt="Happy dental patient" className="hero-img" />
                 <div className="hero-card floating-card">
-                  <span className="card-icon">✦</span>
+                  <span className="card-icon" style={{ fontSize: '1.1rem' }}>✓</span>
                   <div>
                     <strong>Next Available</strong>
                     <span>Today, 3:00 PM</span>
@@ -144,17 +144,14 @@ function App() {
             </div>
             <div className="three-grid">
               <div className="feature-card">
-                <div className="feature-icon">🫶</div>
                 <h3>Personalized Care</h3>
                 <p>Treatment plans tailored strictly to your anatomy and needs. No generic solutions — only results that last.</p>
               </div>
               <div className="feature-card feature-card--accent">
-                <div className="feature-icon">⚡</div>
                 <h3>Pain-Free Tech</h3>
                 <p>Our minimally invasive techniques ensure your comfort is the priority throughout every single visit.</p>
               </div>
               <div className="feature-card">
-                <div className="feature-icon">💎</div>
                 <h3>Global Standards</h3>
                 <p>ISO-certified sterilization and the world's leading dental materials used in every procedure.</p>
               </div>
@@ -231,7 +228,7 @@ function App() {
                     </select>
                   </div>
                   <button type="submit" className="btn btn-primary btn-full">
-                    <span>📲</span> Begin on WhatsApp
+                    Begin on WhatsApp
                   </button>
                   <p className="form-note">We typically respond within 10 minutes.</p>
                 </form>
@@ -272,7 +269,7 @@ function App() {
         <div className="container footer-inner">
           <div className="footer-brand">
             <span className="logo">
-              <span className="logo-mark">☀</span> Sunrise Dental
+              Sunrise Dental
             </span>
             <p>Redefining Dental Excellence in Kerala.</p>
           </div>
@@ -285,7 +282,7 @@ function App() {
         </div>
         <div className="container footer-bottom">
           <p>© 2026 Sunrise Dental. This is a high-fidelity portfolio demonstration by **Nimbact Studios**.</p>
-          <p>Designed with ♥ in Kerala</p>
+          <p>Designed with passion in Kerala</p>
         </div>
       </footer>
     </div>
