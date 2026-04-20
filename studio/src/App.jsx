@@ -112,7 +112,7 @@ function Hero() {
             {`Available for new projects in ${new Date().toLocaleString('default', { month: 'long' })}`}
           </div>
           <h1 className="hero-title fade-up delay-1">
-            Websites and web apps <span>designed to help businesses capture leads and build professional credibility.</span>
+            Websites and web apps <span>designed for business growth and professional authority.</span>
           </h1>
           <p className="hero-subtitle fade-up delay-2">
             A founder-led web studio in Kerala. No project managers, no jargon — just direct communication and practical execution from first call to launch day.
@@ -238,7 +238,7 @@ function Portfolio() {
             <div key={i} className="work-item">
               <div className={`work-image ${!p.image ? 'is-development' : ''}`}>
                 {p.image ? (
-                  <img src={p.image} alt={p.title} />
+                  <img src={p.image} alt={`${p.title} - ${p.tags.join(', ')}`} loading="lazy" />
                 ) : (
                   <div className="development-placeholder">
                     <span>Architectural Preview</span>
