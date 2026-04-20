@@ -202,10 +202,10 @@ function Portfolio() {
 
   const projects = [
     {
-      title: 'Dental Practice System',
-      description: 'A conversion-focused system for a modern clinic, featuring automated booking and trust-building patient journeys.',
-      tags: ['Design System', 'Lead Generation', 'UX Design'],
-      image: null
+      title: 'Sunrise Dental Clinic',
+      description: 'A high-authority medical landing page built for trust and patient conversion. Features appointment CTAs and clinic credibility blocks.',
+      tags: ['Healthcare', 'Lead Gen', 'Trust Architecture'],
+      image: '/dental.png'
     },
     {
       title: 'The Orivon: Luxury Retail Engine',
@@ -214,10 +214,10 @@ function Portfolio() {
       image: '/orivon.png'
     },
     {
-      title: 'Restaurant Order Engine',
-      description: 'An elegant menu and ordering system for local brands, focusing on operational efficiency and speed.',
-      tags: ['Custom UI', 'Fast Performance', 'System Architecture'],
-      image: null
+      title: 'Iron Forge Gym',
+      description: 'A high-energy fitness platform built to turn visitors into members. Optimized for mobile discovery and local search intent.',
+      tags: ['Fitness', 'Membership Logic', 'Dark Mode UI'],
+      image: '/gym.png'
     }
   ]
 
@@ -225,9 +225,9 @@ function Portfolio() {
     <section id="portfolio" ref={ref}>
       <div className="container">
         <div className="section-header fade-up">
-          <span className="section-label">Standards of Architecture</span>
-          <h2>Selected sample projects.</h2>
-          <p>Demonstrating professional custom layouts, conversion-focused structures, and high-performance builds. These systems showcase the Nimbact quality standard.</p>
+          <span className="section-label">Architectural Standards</span>
+          <h2>Concept Systems & Blueprints.</h2>
+          <p>Proprietary layouts developed to solve industry-specific conversion challenges. These systems represent the baseline technical benchmarks for every project we build—focused on speed, trust, and lead generation in the Kerala market.</p>
         </div>
         
         <div className="work-grid fade-up delay-1">
@@ -276,21 +276,21 @@ function Services() {
   const services = [
     {
       icon: <IconGlobe />,
-      title: 'Websites That Generate Leads',
-      desc: 'Clean, fast websites for clinics, gyms, and local brands. Designed to convert visitors into calls, WhatsApp inquiries, and trust.',
-      list: ['WhatsApp conversion tracking', 'F-pattern lead layouts', 'Google Maps & Reviews setup', 'High-performance mobile UI'],
+      title: 'Performance Websites',
+      desc: 'Clean, fast websites for clinics, gyms, and service brands. Engineered for Kerala 4G networks to ensure you never lose a customer to slow loading.',
+      list: ['WhatsApp lead integration', 'Kerala 4G speed optimization', 'Local SEO & Google Maps', 'Mobile-first conversion design'],
     },
     {
       icon: <IconStore />,
-      title: 'Ecommerce Stores That Sell',
-      desc: 'Online stores built for conversion. I focus on abandoned cart recovery, product SEO, and secure payment flows.',
-      list: ['Shopify & WooCommerce setup', 'Upsell & bundling systems', 'Abandoned cart recovery', 'Advanced product SEO'],
+      title: 'Reliable E-commerce',
+      desc: 'Secure online stores that focus on the customer journey, from product discovery to checkout. Designed for ease of use and long-term search visibility.',
+      list: ['Scalable platform setup', 'Secure payment integration', 'Search-engine ready architecture', 'Performance auditing'],
     },
     {
       icon: <IconCode />,
-      title: 'Custom Systems That Save Time',
-      desc: 'Internal tools and MVPs designed to automate your business. Dashboards, staff portals, and custom CRM systems.',
-      list: ['Custom staff & admin panels', 'Automated booking systems', 'Role-based access controls', 'Scalable MERN architecture'],
+      title: 'Business Infrastructure',
+      desc: 'Custom workflows and tools designed to automate your business operations. I build systems that work for you, so you can focus on your craft.',
+      list: ['Operational dashboards', 'Automated intake systems', 'Admin portal architecture', 'Data security & portability'],
     }
   ]
 
@@ -327,9 +327,9 @@ function Process() {
 
   const steps = [
     { num: '01', title: 'Discovery Call',  desc: `We talk through your business, your goals, and what you actually need. I'll provide a written Project Proposal if I can help.` },
-    { num: '02', title: 'Scope & Planning', desc: 'Secure the roadmap with a signed Service Agreement. I pick the right platform (WordPress, Shopify, or Next.js) for your specific goal.' },
+    { num: '02', title: 'Scope & Architecture', desc: 'Secure the roadmap with a signed Service Agreement. I pick the most stable and performant engine for your specific business goal.' },
     { num: '03', title: 'Development',      desc: 'Fast, efficient building with regular updates directly from me. Fewer handoffs means fewer delays and zero miscommunications.' },
-    { num: '04', title: 'Secure Handoff',   desc: 'Final testing, payments, and a secure credential transfer. You receive full ownership of all hosting, domain, and source code.' },
+    { num: '04', title: 'Secure Handoff',   desc: 'Final testing and a secure credential transfer. You receive full ownership of all hosting, domain, and source code assets.' },
   ]
 
   return (

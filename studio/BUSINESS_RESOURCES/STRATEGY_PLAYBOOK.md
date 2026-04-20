@@ -83,6 +83,15 @@ To maintain professional integrity and manage expectations:
 - **ROI Bank Utility**: The ROI calculations (e.g., "5 patients") are **illustrative sales logic** designed to help clients understand value, not a contractual promise.
 - **Maintenance Transparency**: Always flag hosting "Renewal Shock" before the client buys, to prevent relationship friction later.
 
+## 6. The "Unknown Stack" Protocol
+*When a client requests a tool you haven't mastered yet (Shopify, WordPress, Wix, etc.):*
+
+1.  **Accept the Project**: If the business goal is clear, the tool is secondary. You have the technical foundation to figure it out.
+2.  **Sell the "Bridge"**: Frame it as "Custom Architecture on a Standard Platform." You aren't just "installing" it; you are optimizing it for the specific business.
+3.  **The 30% Buffer**: Add 30% to your quoted timeline for "Performance Calibration." This is your internal window for deep research and learning.
+4.  **Leverage AI**: Use Antigravity to identify best-practice configurations, plugin selections, and code snippets for that specific stack.
+5.  **Expert Framing**: Never say "I'm learning." Say "I'm optimizing the platform's default limitations to meet your high-performance requirements."
+
 ---
 
 > [!TIP]
