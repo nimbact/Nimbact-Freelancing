@@ -12,9 +12,15 @@
 
 A domain is the website address — e.g. `sunrisedental.in` or `ironforgegym.com`.
 
-**Rule #1: The domain must always be registered in the CLIENT'S name.**
+**Rule #1: The domain must always be registered in the CLIENT'S name (The Ultimate Owner).**
 
-Never register a client's domain under your own account. If the relationship breaks down, they lose their business identity. This is also a legal and ethical issue. Your website already promises this — honour it every single time.
+Never register a client's domain under your own account. If the relationship breaks down, they lose their business identity. 
+
+**Professional Standard (The Generic Admin Strategy):**
+Instead of using the owner's personal email (e.g., `doctor123@gmail.com`), create or use a dedicated **Business Admin Email** (e.g., `admin.clinicname@gmail.com`). This ensures:
+- **Business Continuity**: The account isn't tied to a personal inbox.
+- **Privacy**: The owner's personal data stays separate from business infrastructure.
+- **Easy Handoff**: You hand over one master login that controls all business tech.
 
 ---
 

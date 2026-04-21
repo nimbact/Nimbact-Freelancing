@@ -21,9 +21,10 @@
 ### Pricing Benchmarks
 | Category | "Early" (Nimbact) | "Standard" (Pro) | "Agency" |
 | :--- | :--- | :--- | :--- |
-| **Informational (3-5 pg)** | ₹8,000 - ₹12,000 | ₹15,000 - ₹25,000 | ₹80,000+ |
-| **Ecommerce (Shopify)** | ₹15,000 - ₹25,000 | ₹30,000 - ₹50,000 | ₹1.5 Lakhs+ |
-| **Custom App (MVP)** | ₹45,000 - ₹75,000 | ₹80,000 - ₹1.5 Lakhs | ₹4 Lakhs+ |
+| **Starter (3-5 pg)** | ₹5,000 | ₹12,000 | ₹50,000+ |
+| **Growth (Lead Gen)** | ₹12,000 | ₹25,000 | ₹80,000+ |
+| **Ecommerce (Shopify)** | ₹15,000 | ₹30,000 | ₹1.5 Lakhs+ |
+| **Custom App (MVP)** | Quote separately | ₹60,000+ | ₹4 Lakhs+ |
 
 ### Illustrative Conversion & Revenue Impact
 *Representative benchmarks of transitioning from a 'Cheap' site to a 'Professional' build. Note: These are industry standard benchmarks, not contractual guarantees. Final results depend entirely on client operations and market conditions.*
@@ -50,8 +51,9 @@
 ## 3. Growth Roadmap (The Phases)
 
 ### Phase 1: The "Now" (Trust Building)
-- Focus on building **3 Concept Projects** (Clinic, Retail, Consulting).
-- Offer "Founding Member" rates (₹8k - ₹12k) to get real testimonials.
+- **The Strategy**: The "Launch Value" (₹5,000 - ₹12,000).
+- **The Goal**: Not money, but **Proof**. Get 3 real testimonials fast.
+- **The Pitch**: *"I'm launching my studio platform and taking 3 local businesses as 'Founding Clients' at a 50% discount in exchange for a video testimonial."*
 - Fix baseline tech: Web3Forms, Zoho Mail, Calendly.
 
 ### Phase 2: The "Next" (Market Penetration)

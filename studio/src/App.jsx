@@ -479,16 +479,16 @@ function Packages() {
     },
     {
       name: 'Growth Website',
-      price: 'Typical invest: ₹25k–₹45k',
+      price: 'from ₹25,000',
       desc: 'For established firms that want high-volume leads, stronger branding, and measurable business growth.',
-      features: ['Professional custom layouts', 'Lead capture & CRM sync', 'Advanced SEO & Analytics', 'Monthly conversion reporting', 'Typically live in 2 weeks'],
+      features: ['Professional custom layouts', 'Lead capture & CRM sync', 'Advanced SEO & Analytics', 'Monthly conversion reporting', 'Limited Early Rate: ₹12,000'],
       popular: true,
     },
     {
       name: 'Custom System / MVP',
       price: 'from ₹60,000',
       desc: 'For founders needing a scalable software MVP, or businesses requiring digital systems to automate operations.',
-      features: ['Full MERN stack build', 'Staff & Admin dashboards', 'User workflow automation', 'API & Tools integration', 'Timeline scoped to complexity'],
+      features: ['Full MERN stack build', 'Staff & Admin dashboards', 'User workflow automation', 'API & Tools integration', 'Quote separately for Early Rate'],
       popular: false,
     },
   ]

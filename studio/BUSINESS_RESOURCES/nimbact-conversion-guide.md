@@ -119,7 +119,7 @@ This reads as spam. Generic. No personalization. No clear value. Screams beginne
 
 > *"Hi [Name], I'm Akshay — a web developer based in Kerala. I noticed [Business Name] doesn't have a website yet. Most of your potential customers search Google before they call — and right now they're going to competitors who show up online.*
 >
-> *I build professional websites for [type of business] starting at ₹6,000 for early projects. Would you be open to a quick 10-minute call this week?"*
+> *I build professional websites for [type of business] starting at ₹5,000 for early projects. Would you be open to a quick 10-minute call this week?"*
 
 **Why this works:**
 - Mentions their specific business name
@@ -215,7 +215,7 @@ Script:
 >
 > *A 5-page WordPress website with your services listed, a WhatsApp contact button, and your Google Maps location embedded. It'll be mobile-optimised and load fast. I can have it live in 7 business days.*
 >
-> *For an early project like this, I'm offering it at ₹6,000 — 50% upfront before I start, and 50% before I hand everything over to you.*
+> *For an early project like this, I'm offering it at ₹5,000 — 50% upfront before I start, and 50% before I hand everything over to you.*
 >
 > *Does that work for you?"*
 
@@ -381,7 +381,7 @@ Use this every week to stay consistent:
 ---
 
 ### First Cold Message
-> *"Hi [Name], I'm Akshay — web developer based in Kerala. I noticed [Business] doesn't have a website. I help local businesses get online professionally, starting at ₹6,000 for early projects. Open to a quick 10-min call?"*
+> *"Hi [Name], I'm Akshay — web developer based in Kerala. I noticed [Business] doesn't have a website. I help local businesses get online professionally, starting at ₹5,000 for early projects. Open to a quick 10-min call?"*
 
 ### Follow-Up (Day 3)
 > *"Hi [Name], just following up. Completely understand if timing isn't right — if you ever need a website for [Business], I'm here."*
@@ -404,7 +404,7 @@ Use this every week to stay consistent:
 
 | Project | Early Rate | Standard Rate |
 |---|---|---|
-| Starter Website (3–5 pages) | ₹5,000–₹6,000 | ₹12,000 |
+| Starter Website (3–5 pages) | ₹5,000 | ₹12,000 |
 | Growth Website | ₹12,000–₹15,000 | ₹25,000–₹45,000 |
 | Custom Web App / MVP | Quote per scope | ₹60,000+ |
 | Monthly Maintenance | ₹2,000/month | ₹2,000/month |

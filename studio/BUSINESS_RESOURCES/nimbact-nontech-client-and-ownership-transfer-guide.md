@@ -186,8 +186,33 @@ When you share a staging/preview link:
 
 **Nothing gets transferred until final payment is received.**
 
-Once payment clears, transfer everything within 24 hours.
+Once payment clears, transfer everything within 24 hours. 
 Do it on a call together. Never just dump credentials in a message and disappear.
+
+---
+
+### WHO Actually Receives Ownership? (Professional Agency Standards)
+
+When dealing with a Clinic, Restaurant, or Boutique, there is often confusion about "Who" should hold the accounts. Professionals handle this by separating **Personal** from **Business**.
+
+#### 1. The Ultimate Owner
+The "Primary Owner" of the account should always be the **Proprietor, Head Doctor, or Startup Founder**. 
+- Even if a "Manager" or "Tech-savvy nephew" handles the daily stuff, the Founder's name must be on the legal billing of the domain and hosting.
+- This prevents a "Hostage Situation" if the manager leaves the company.
+
+#### 2. The "Generic Business Email" Strategy (Crucial)
+Never link a production domain or hosting to a personal Gmail (e.g., `doctor_akshay123@gmail.com`). 
+- **Professional Standard**: Create a dedicated admin email for the business (e.g., `admin.clinicname@gmail.com` or `it@clinicname.com`).
+- **Why?**:
+    - **Continuity**: If the owner loses access to their personal Gmail, the business isn't locked out.
+    - **Privacy**: The owner doesn't have to share their personal email password with you or future employees.
+    - **Clean Handoff**: You hand over the keys to *this* email, and the owner keeps it safe.
+
+#### 3. Delegation (Collaborator Access)
+Most modern platforms (Hostinger, Namecheap, Vercel) have a **"Delegate Access"** or **"Add Member"** feature.
+- **Client**: Stays as "Primary Owner" (controls billing/legal).
+- **You (Akshay)**: Get added as "Technical Manager" or "Developer."
+- **Benefit**: You can fix everything without ever asking for the client's personal password.
 
 ---
 
@@ -642,6 +667,12 @@ WhatsApp: +91 90745 92275
 Email: nimbact@gmail.com
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Thank you for trusting Nimbact with your business.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[PRO TIP: THE KEY TRANSITION]
+1. Confirm client can log into the Business Admin Email (e.g. admin.businessname@gmail.com)
+2. Confirm they can access the Registrar (Namecheap/GoDaddy) via that email.
+3. Change all recovery phone numbers from yours to the OWNER'S phone number.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ```
 

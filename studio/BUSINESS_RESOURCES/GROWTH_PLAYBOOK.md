@@ -5,9 +5,9 @@
 ---
 
 ## 1. Outreach Strategy: Level 0 "Launch"
-- **The Strategy**: The "Launch Value" (₹8,000 - ₹12,000).
+- **The Strategy**: The "Launch Value" (₹5,000 - ₹12,000).
 - **The Goal**: Not money, but **Proof**. Get 3 real testimonials fast.
-- **The Pitch**: *"I'm launching my studio platform and taking 3 local businesses as 'Founding Clients' at a 40% discount in exchange for a video testimonial."*
+- **The Pitch**: *"I'm launching my studio platform and taking 3 local businesses as 'Founding Clients' at a 50% discount in exchange for a video testimonial."*
 
 ### Sector-Specific Pitch Logic (Cost Recovery)
 - **Clinics**: *"Our goal is to create a system where securing just 5 new patients can help offset your entire initial technical investment."*
