@@ -213,7 +213,7 @@ Script:
 
 > *"Based on what you've told me, here's what I'd recommend:*
 >
-> *A 5-page WordPress website with your services listed, a WhatsApp contact button, and your Google Maps location embedded. It'll be mobile-optimised and load fast. I can have it live in 7 business days.*
+> *A 5-page WordPress website with your services listed, a WhatsApp contact button, and your Google Maps location embedded. It'll be mobile-optimised and load fast. I can have it live in 5–7 business days.*
 >
 > *For an early project like this, I'm offering it at ₹5,000 — 50% upfront before I start, and 50% before I hand everything over to you.*
 >
