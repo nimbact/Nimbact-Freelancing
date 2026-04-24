@@ -475,28 +475,31 @@ function Packages() {
       desc: 'For local brands needing a fast, professional online presence built to generate inquiries and build trust.',
       features: ['Lead-focused 3–5 pages', 'WhatsApp Chat Integration', 'Google Business & Maps Setup', 'Optimized for 4G & Mobile Speed', 'Live in 5–7 business days'],
       popular: false,
-      tag: 'Limited Early Rate: ₹5,000'
+      tag: 'Early Rate: from ₹5,000'
     },
     {
       name: 'Growth Website',
       price: 'from ₹25,000',
       desc: 'For established firms that want high-volume leads, stronger branding, and measurable business growth.',
-      features: ['Professional custom layouts', 'Instant Lead Alerts (Email/WA)', 'Google Search & Analytics Setup', 'Performance & Growth Monitoring', 'Limited Early Rate: ₹12,000'],
+      features: ['Professional custom layouts', 'Instant Lead Alerts (Email/WA)', 'Google Search & Analytics Setup', 'Performance & Growth Monitoring'],
       popular: true,
+      tag: 'Early Rate: from ₹12,000'
     },
     {
       name: 'Ecommerce Store',
       price: 'from ₹35,000',
       desc: 'High-performance online stores optimized for mobile sales, product discovery, and secure checkouts.',
-      features: ['Catalog Setup (Up to 10 items)', 'Secure Payment Integration', 'Order & Inventory Management', 'Optimized Shopping Experience', 'Limited Early Rate: ₹15,000'],
+      features: ['Catalog Setup (Up to 10 items)', 'Secure Payment Integration', 'Order & Inventory Management', 'Optimized Shopping Experience'],
       popular: false,
+      tag: 'Early Rate: from ₹15,000'
     },
     {
       name: 'Custom System / MVP',
       price: 'from ₹60,000',
       desc: 'For founders needing a scalable software MVP, or businesses requiring digital systems to automate operations.',
-      features: ['Full MERN stack build', 'Custom Admin & Staff Portals', 'Automated Business Workflows', 'External API & Tool Integration', 'Quote separately for Early Rate'],
+      features: ['Full MERN stack build', 'Custom Admin & Staff Portals', 'Automated Business Workflows', 'External API & Tool Integration'],
       popular: false,
+      tag: 'Early Rate: Quote on Scope'
     },
   ]
 

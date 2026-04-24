@@ -211,13 +211,15 @@ Then ask the 5 Discovery Questions below — one at a time, conversationally.
 
 Script:
 
-> *"Based on what you've told me, here's what I'd recommend:*
+> *"Based on what you've told me, here's what I'd recommend:
+> 
+> For a **High-Authority Starter System** (Mobile-optimized, WhatsApp integrated, Search-ready), I'm currently offering a limited early rate from ₹5,000 (standard is ₹12,000). 
+> 
+> For a **Full E-commerce Engine** (Secure payments, Inventory, Shipping), the early rate starts from ₹15,000 (standard is ₹35,000).
 >
-> *A 5-page WordPress website with your services listed, a WhatsApp contact button, and your Google Maps location embedded. It'll be mobile-optimised and load fast. I can have it live in 5–7 business days.*
+> These aren't generic templates—they are performance-audited builds where you own 100% of the domain and data. 
 >
-> *For an early project like this, I'm offering it at ₹5,000 — 50% upfront before I start, and 50% before I hand everything over to you.*
->
-> *Does that work for you?"*
+> Can I ask two quick questions about your goals to see if this fits [Business Name]?"*
 
 Then stop talking. Wait for their answer.
 
@@ -404,10 +406,11 @@ Use this every week to stay consistent:
 
 | Project | Early Rate | Standard Rate |
 |---|---|---|
-| Starter Website (3–5 pages) | ₹5,000 | ₹12,000 |
-| Growth Website | ₹12,000–₹15,000 | ₹25,000–₹45,000 |
-| Custom Web App / MVP | Quote per scope | ₹60,000+ |
-| Monthly Maintenance | ₹2,000/month | ₹2,000/month |
+| Starter Website (3–5 pages) | from ₹5,000 | from ₹12,000 |
+| Growth Website | from ₹12,000 | from ₹25,000 |
+| Ecommerce Store | from ₹15,000 | from ₹35,000 |
+| Custom Web App / MVP | Quote on Scope | from ₹60,000+ |
+| Monthly Maintenance | from ₹2,000/month | from ₹2,000/month |
 
 **Floor:** Never go below ₹5,000 for any real project.
 **Discount Condition:** Always in exchange for testimonial + portfolio rights.

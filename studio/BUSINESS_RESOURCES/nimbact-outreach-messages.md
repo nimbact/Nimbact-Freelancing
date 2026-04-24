@@ -66,14 +66,29 @@ Use this checklist for every message to ensure it remains direct and non-salesy:
 
 ---
 
-## SCENARIO 5: The "Price Pitch" (Only if they ask)
+## SCENARIO 5: Local E-commerce (Moving Beyond WhatsApp Sales)
+*Use for boutiques, specialty food brands, or retail shops selling via DMs.*
+
+> Hi [Name], I'm Akshay from Nimbact Studio.
+> 
+> I’ve been following [Business Name] and love your products. I noticed you’re currently handling all your sales manually via DMs/WhatsApp. While that works early on, it’s a "performance ceiling" that makes scaling your orders very difficult.
+>
+> I build high-performance E-commerce engines (Shopify/WooCommerce) that automate your inventory, payments, and shipping. It moves your business from "Manual Chat" to a "Digital Store" that sells while you sleep.
+>
+> I’m currently offering a limited early rate for local E-commerce builds. Would you be open to a quick chat about professionalizing your checkout flow?
+
+---
+
+## SCENARIO 6: The "Price Pitch" (Only if they ask)
 *Use when they ask "How much?"*
 
 > Great question. It depends on the complexity, but I keep things transparent:
 >
-> For a **High-Authority Starter System** (Mobile-optimized, WhatsApp integrated, Search-ready), I'm currently offering a limited early rate of ₹5,000 (standard is ₹12,000). 
+> For a **High-Authority Starter System** (Mobile-optimized, WhatsApp integrated, Search-ready), I'm currently offering a limited early rate from ₹5,000 (standard is ₹12,000). 
+> 
+> For a **Full E-commerce Engine** (Secure payments, Inventory, Shipping), the early rate starts from ₹15,000 (standard is ₹35,000).
 >
-> This isn't a generic template—it's a performance-audited build where you own 100% of the domain and data. 
+> These aren't generic templates—they are performance-audited builds where you own 100% of the domain and data. 
 >
 > Can I ask two quick questions about your goals to see if this fits [Business Name]?
 

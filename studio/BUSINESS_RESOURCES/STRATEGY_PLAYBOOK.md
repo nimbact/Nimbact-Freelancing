@@ -23,7 +23,7 @@
 | :--- | :--- | :--- | :--- |
 | **Starter (3-5 pg)** | ₹5,000 | ₹12,000 | ₹50,000+ |
 | **Growth (Lead Gen)** | ₹12,000 | ₹25,000 | ₹80,000+ |
-| **Ecommerce (Shopify)** | ₹15,000 | ₹30,000 | ₹1.5 Lakhs+ |
+| **Ecommerce (Shopify)** | ₹15,000 | ₹35,000 | ₹1.5 Lakhs+ |
 | **Custom App (MVP)** | Quote separately | ₹60,000+ | ₹4 Lakhs+ |
 
 ### Illustrative Conversion & Revenue Impact
@@ -36,8 +36,9 @@
 
 | Plan | Pages | Key Features | Timeline |
 | :--- | :--- | :--- | :--- |
-| **Starter (Early)** | 3 - 5 | Mobile-friendly, WhatsApp Button, SSL, Basic SEO | ~5 Days |
+| **Starter (Early)** | 3 - 5 | Mobile-friendly, WhatsApp Button, SSL, Basic SEO | 5–7 Days |
 | **Growth** | 6 - 10 | Google Analytics, SEO Advanced, Custom Forms | ~2 Weeks |
+| **Ecommerce** | Any | Inventory Setup, Payment Gateway, Shipping Logic | ~2 Weeks |
 | **Custom (MVP)** | Any | User Dashboard, Custom DB, MERN Stack | Per Project |
 
 ### The "Path to Cost Recovery" Logic
