@@ -31,11 +31,13 @@ const IconStore = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColo
 const IconCheck = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="20 6 9 17 4 12" /></svg>
 const IconPlus = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" style={{ width: '18px', height: '18px' }}><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
 const IconMinus = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" style={{ width: '18px', height: '18px' }}><line x1="5" y1="12" x2="19" y2="12" /></svg>
+const IconSun = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg>
+const IconMoon = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 7 7 0 1 0 20.5 14.5z" /></svg>
 
 /* ============================================================
    NAVBAR
 ============================================================ */
-function Navbar() {
+function Navbar({ theme, onToggleTheme }) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('')
@@ -93,6 +95,18 @@ function Navbar() {
               </li>
             ))}
           </ul>
+          <button
+            className="theme-toggle"
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+          >
+            <span className="theme-toggle-icon" aria-hidden="true">
+              {theme === 'dark' ? <IconSun /> : <IconMoon />}
+            </span>
+            <span className="theme-toggle-text">{theme === 'dark' ? 'Light' : 'Dark'}</span>
+          </button>
           <button className="nav-hamburger" onClick={() => setMenuOpen(o => !o)} aria-label="Toggle menu">
             <span style={{ transform: menuOpen ? 'rotate(45deg) translate(2px, 2px)' : 'none' }} />
             <span style={{ opacity: menuOpen ? 0 : 1 }} />
@@ -104,6 +118,12 @@ function Navbar() {
         {links.map(l => (
           <a key={l.href} href={l.href} onClick={e => { e.preventDefault(); go(l.href) }}>{l.label}</a>
         ))}
+        <button className="theme-toggle mobile-theme-toggle" type="button" onClick={onToggleTheme}>
+          <span className="theme-toggle-icon" aria-hidden="true">
+            {theme === 'dark' ? <IconSun /> : <IconMoon />}
+          </span>
+          <span className="theme-toggle-text">{theme === 'dark' ? 'Light theme' : 'Dark theme'}</span>
+        </button>
       </div>
     </>
   )
@@ -143,11 +163,11 @@ function Hero() {
             </a>
             <a href="#portfolio" className="btn btn-ghost"
               onClick={e => { e.preventDefault(); document.querySelector('#portfolio').scrollIntoView({ behavior: 'smooth' }) }}>
-              View Sample Systems
+              View Build Samples
             </a>
           </div>
           <p className="hero-proof fade-up delay-3">
-            Replies within 24 hours &nbsp;·&nbsp; Built by one developer &nbsp;·&nbsp; Full ownership included
+            Replies within 24 hours &nbsp;·&nbsp; Built directly by Akshay &nbsp;·&nbsp; Full ownership included
           </p>
         </div>
       </div>
@@ -176,7 +196,7 @@ function About() {
           <div className="fade-up" style={{ position: 'relative' }}>
             <div style={{
               width: '100%',
-              maxWidth: '380px',
+              maxWidth: '180px',
               aspectRatio: '3/4',
               background: 'var(--bg-elevated)',
               borderRadius: '8px',
@@ -295,9 +315,9 @@ function Portfolio() {
     <section id="portfolio" ref={ref}>
       <div className="container">
         <div className="section-header fade-up">
-          <span className="section-label">Architectural Standards</span>
-          <h2>Concept Systems & Blueprints.</h2>
-          <p>Proprietary layouts developed to solve industry-specific conversion challenges. These systems represent the baseline technical benchmarks for every project we build—focused on speed, trust, and lead generation.</p>
+          <span className="section-label">Build Samples</span>
+          <h2>Sample websites built to show execution quality.</h2>
+          <p>These are concept builds, not client case studies. They show the design standard, speed, and lead-generation structure I can bring to real local businesses. Client work and testimonials will be added here as they go live.</p>
         </div>
 
         <div className="work-grid fade-up delay-1">
@@ -361,13 +381,13 @@ function Portfolio() {
             background: 'radial-gradient(ellipse at center, var(--accent-glow), transparent 65%)',
             pointerEvents: 'none'
           }} />
-          <h3 style={{ marginBottom: '12px', fontStyle: 'italic', position: 'relative' }}>Need a specific custom system built?</h3>
+          <h3 style={{ marginBottom: '12px', fontStyle: 'italic', position: 'relative' }}>First local client builds are now open.</h3>
           <p style={{ color: 'var(--text-secondary)', marginBottom: '28px', maxWidth: '560px', margin: '0 auto 28px', position: 'relative', fontWeight: 300 }}>
-            I specialize in building custom MVPs and business tools tailored to your unique workflow. Let's talk about your specific needs.
+            If you run a real business in Kerala and need a clean, fast website, I am taking on a limited number of special early-client projects in exchange for honest feedback and permission to show the finished work.
           </p>
           <a href="#contact" className="btn btn-primary" style={{ position: 'relative' }}
             onClick={e => { e.preventDefault(); document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' }) }}>
-            Discuss Your Requirements
+            Ask About Early-Client Rate
           </a>
         </div>
       </div>
@@ -471,11 +491,11 @@ function Packages() {
   const packages = [
     {
       name: 'Starter Website',
-      price: 'from ₹12,000',
+      price: 'from ₹15,000',
       desc: 'For local brands needing a fast, professional online presence built to generate inquiries and build trust.',
       features: ['Lead-focused 3–5 pages', 'WhatsApp Chat Integration', 'Google Business & Maps Setup', 'Optimized for 4G & Mobile Speed', 'Live in 5–7 business days'],
       popular: false,
-      tag: 'Early Rate: from ₹5,000'
+      tag: 'Special early-client rate'
     },
     {
       name: 'Growth Website',
@@ -483,7 +503,7 @@ function Packages() {
       desc: 'For established firms that want high-volume leads, stronger branding, and measurable business growth.',
       features: ['Professional custom layouts', 'Instant Lead Alerts (Email/WA)', 'Google Search & Analytics Setup', 'Performance & Growth Monitoring'],
       popular: true,
-      tag: 'Early Rate: from ₹12,000'
+      tag: 'Most requested'
     },
     {
       name: 'Ecommerce Store',
@@ -491,7 +511,7 @@ function Packages() {
       desc: 'High-performance online stores optimized for mobile sales, product discovery, and secure checkouts.',
       features: ['Catalog Setup (Up to 10 items)', 'Secure Payment Integration', 'Order & Inventory Management', 'Optimized Shopping Experience'],
       popular: false,
-      tag: 'Early Rate: from ₹15,000'
+      tag: 'Special early-client rate'
     },
     {
       name: 'Custom System / MVP',
@@ -499,7 +519,7 @@ function Packages() {
       desc: 'For founders needing a scalable software MVP, or businesses requiring digital systems to automate operations.',
       features: ['Full MERN stack build', 'Custom Admin & Staff Portals', 'Automated Business Workflows', 'External API & Tool Integration'],
       popular: false,
-      tag: 'Early Rate: Quote on Scope'
+      tag: 'Scoped proposal'
     },
   ]
 
@@ -578,7 +598,7 @@ function Packages() {
         </div>
 
         <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', textAlign: 'center', marginTop: '24px', letterSpacing: '0.02em' }}>
-          Payment terms: 50% upfront, 50% before launch. Milestone-based for larger projects.
+          Special early-client pricing is available for a limited number of real local businesses willing to share a testimonial and allow the finished website to be shown publicly.
         </p>
         <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', textAlign: 'center', marginTop: '8px', letterSpacing: '0.02em' }}>
           Domain & hosting fees are billed separately in your name unless included in a custom package. I help you find the most cost-effective option and handle the full setup.
@@ -692,7 +712,7 @@ function Contact() {
       } else {
         setErrorMsg('Something went wrong. Please try emailing me directly.')
       }
-    } catch (error) {
+    } catch {
       setErrorMsg('Network error. Please try emailing me directly.')
     } finally {
       setIsSubmitting(false)
@@ -861,11 +881,23 @@ function SplashScreen({ onComplete }) {
 ============================================================ */
 export default function App() {
   const [showSplash, setShowSplash] = useState(true)
+  const [theme, setTheme] = useState(() => {
+    const saved = localStorage.getItem('nimbact-theme')
+    if (saved === 'light' || saved === 'dark') return saved
+    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+  })
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    localStorage.setItem('nimbact-theme', theme)
+  }, [theme])
+
+  const toggleTheme = () => setTheme(current => current === 'dark' ? 'light' : 'dark')
 
   return (
     <>
       {showSplash && <SplashScreen onComplete={() => setShowSplash(false)} />}
-      <Navbar />
+      <Navbar theme={theme} onToggleTheme={toggleTheme} />
       <main>
         <Hero />
         <Portfolio />

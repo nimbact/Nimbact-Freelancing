@@ -7,10 +7,10 @@
 ## 1. Outreach Strategy: Level 0 "Launch"
 - **The Strategy**: The "Launch Value" (₹5,000 - ₹12,000).
 - **The Goal**: Not money, but **Proof**. Get 3 real testimonials fast.
-- **The Pitch**: *"I'm launching my studio platform and taking 3 local businesses as 'Founding Clients' at a 50% discount in exchange for a video testimonial."*
+- **The Pitch**: *"I'm launching my studio platform and taking 3 local businesses as 'Founding Clients' at a 50% discount. I'm looking to build case studies on how high-speed digital infrastructure drives local revenue, in exchange for a video testimonial."*
 
 ### Sector-Specific Pitch Logic (Cost Recovery)
-- **Clinics**: *"Our goal is to create a system where securing just 5 new patients can help offset your entire initial technical investment."*
+- **Clinics**: *"Our goal is to create an automated system where securing just 5 new patients can help offset your entire initial technical investment."*
 - **Restaurants**: *"By optimizing for mobile discovery, even a small increase in foot traffic during peak periods can help you recover the cost of the build."*
 - **Gyms/Salons**: *"If the new funnel captures just two annual memberships, you've effectively covered the cost of this digital asset."*
 
@@ -21,7 +21,7 @@
 ### A. WhatsApp Status (Safe & High ROI)
 - **Safe**: Only your contacts see it (not your employer).
 - **Action**: Post a screenshot of every Nimbact project you finish.
-- **Caption**: *"Just launched a website for a local clinic. If anyone needs one — DM me."*
+- **Caption**: *"Just deployed a new high-speed digital funnel for a local clinic. If any business owners need to upgrade their online infrastructure — DM me."*
 
 ### B. LinkedIn (Passive Credibility)
 - **Headline**: `Full-Stack Developer at [Company] · Founder @ Nimbact · Building web products for businesses`
