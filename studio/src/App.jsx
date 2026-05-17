@@ -738,10 +738,10 @@ function Contact() {
                 <span>Direct Email</span>
                 <strong>nimbact@gmail.com</strong>
               </a>
-              <a href="https://wa.me/919074592275" target="_blank" rel="noopener noreferrer" className="contact-method">
+              {/* <a href="https://wa.me/919074592275" target="_blank" rel="noopener noreferrer" className="contact-method">
                 <span>WhatsApp only</span>
                 <strong>+91 90745 92275</strong>
-              </a>
+              </a> */}
               <a href="https://calendly.com/nimbact/15-minute-discovery-call" target="_blank" rel="noopener noreferrer"
                 className="contact-method"
                 style={{ borderColor: 'rgba(200, 184, 122, 0.2)', background: 'var(--accent-glow)' }}>
