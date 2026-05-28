@@ -64,7 +64,7 @@ function Navbar({ theme, onToggleTheme }) {
     { href: '#about', label: 'About' },
     { href: '#services', label: 'Services' },
     { href: '#process', label: 'Process' },
-    { href: '#pricing', label: 'Pricing' },
+    { href: '#pricing', label: 'Packages' },
     { href: '#faq', label: 'FAQ' },
     { href: '#contact', label: 'Contact' },
   ]
@@ -491,7 +491,7 @@ function Packages() {
   const packages = [
     {
       name: 'Starter Website',
-      price: 'from ₹15,000',
+      price: 'Quoted after scope',
       desc: 'For local brands needing a fast, professional online presence built to generate inquiries and build trust.',
       features: ['Lead-focused 3–5 pages', 'WhatsApp Chat Integration', 'Google Business & Maps Setup', 'Optimized for 4G & Mobile Speed', 'Live in 5–7 business days'],
       popular: false,
@@ -499,7 +499,7 @@ function Packages() {
     },
     {
       name: 'Growth Website',
-      price: 'from ₹25,000',
+      price: 'Quoted after scope',
       desc: 'For established firms that want high-volume leads, stronger branding, and measurable business growth.',
       features: ['Professional custom layouts', 'Instant Lead Alerts (Email/WA)', 'Google Search & Analytics Setup', 'Performance & Growth Monitoring'],
       popular: true,
@@ -507,7 +507,7 @@ function Packages() {
     },
     {
       name: 'Ecommerce Store',
-      price: 'from ₹35,000',
+      price: 'Quoted after scope',
       desc: 'High-performance online stores optimized for mobile sales, product discovery, and secure checkouts.',
       features: ['Catalog Setup (Up to 10 items)', 'Secure Payment Integration', 'Order & Inventory Management', 'Optimized Shopping Experience'],
       popular: false,
@@ -515,7 +515,7 @@ function Packages() {
     },
     {
       name: 'Custom System / MVP',
-      price: 'from ₹60,000',
+      price: 'Quoted after scope',
       desc: 'For founders needing a scalable software MVP, or businesses requiring digital systems to automate operations.',
       features: ['Full MERN stack build', 'Custom Admin & Staff Portals', 'Automated Business Workflows', 'External API & Tool Integration'],
       popular: false,
@@ -534,9 +534,9 @@ function Packages() {
     <section id="pricing" ref={ref}>
       <div className="container">
         <div className="section-header fade-up">
-          <span className="section-label">Pricing</span>
-          <h2>Simple, transparent packages.</h2>
-          <p>No hidden fees. Scope is agreed in writing before any work begins. Final price depends on pages, content help, and integrations required.</p>
+          <span className="section-label">Packages</span>
+          <h2>Flexible project options.</h2>
+          <p>No hidden fees. Scope is discussed first, then agreed in writing before any work begins. Final quote depends on pages, content help, and integrations required.</p>
         </div>
 
         <div className="packages-grid fade-up delay-1">
@@ -572,9 +572,9 @@ function Packages() {
 
         <div className="maintenance-banner fade-up delay-2">
           <div>
-            <h3 style={{ marginBottom: '8px', fontSize: '1.1rem' }}>Monthly Support & Maintenance</h3>
+            <h3 style={{ marginBottom: '8px', fontSize: '1.1rem' }}>Support & Maintenance</h3>
             <p style={{ fontWeight: 300 }}>
-              Starting at ₹2,000/month. Hosting managed, security backed up, minor edits handled. You focus on your business — I keep the site running.
+              Available after launch. Hosting managed, security backed up, minor edits handled. You focus on your business — I keep the site running.
             </p>
           </div>
           <a href="#contact" className="btn btn-ghost"
@@ -621,7 +621,7 @@ function FAQ() {
       a: 'You own everything — always. Your domain, hosting, and source code are registered in your name/email. I set it all up and hand over full access at launch. No "hostage" situations, ever.',
     },
     {
-      q: 'Why not just hire a cheap freelancer for ₹5,000?',
+      q: 'Why not just hire the cheapest freelancer?',
       a: 'Cheap sites are built to look okay; professional sites are built for growth. A slow, unoptimized site can be a technical debt. I build high-performance assets designed with your business goals in mind. My focus is on creating a tool where even a small increase in customer engagement can help cover your technical setup costs.',
     },
     {
@@ -827,7 +827,7 @@ function Footer() {
             <a href="#portfolio">Work</a>
             <a href="#services">Services</a>
             <a href="#about">About</a>
-            <a href="#pricing">Pricing</a>
+            <a href="#pricing">Packages</a>
             <a href="#contact">Contact</a>
             <a href="https://www.instagram.com/nimbact/" target="_blank" rel="noopener noreferrer">Instagram</a>
           </div>
