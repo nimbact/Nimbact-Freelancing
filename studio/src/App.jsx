@@ -47,7 +47,7 @@ function Navbar({ theme, onToggleTheme }) {
       setScrolled(window.scrollY > 20)
 
       // Track active section
-      const sections = ['about', 'services', 'process', 'pricing', 'faq', 'contact']
+      const sections = ['services', 'process', 'pricing', 'faq', 'contact']
       for (let id of [...sections].reverse()) {
         const el = document.getElementById(id)
         if (el && window.scrollY >= el.offsetTop - 120) {
@@ -61,7 +61,6 @@ function Navbar({ theme, onToggleTheme }) {
   }, [])
 
   const links = [
-    { href: '#about', label: 'About' },
     { href: '#services', label: 'Services' },
     { href: '#process', label: 'Process' },
     { href: '#pricing', label: 'Packages' },
@@ -175,111 +174,6 @@ function Hero() {
   )
 }
 
-/* ============================================================
-   ABOUT — FOUNDER
-============================================================ */
-function About() {
-  const ref = useScrollReveal()
-
-  const standards = [
-    'Direct Access — No project managers. You talk to the engineer.',
-    'Performance First — No heavy themes or bloat. Just speed.',
-    'Full Ownership — You own your domain, hosting, and code.',
-    'Fast Execution — Practical builds delivered without agency lag.',
-  ]
-
-  return (
-    <section id="about" ref={ref} style={{ background: 'var(--bg-offset)', padding: '100px 0' }}>
-      <div className="container">
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '70px', alignItems: 'center' }}>
-
-          <div className="fade-up" style={{ position: 'relative' }}>
-            <div style={{
-              width: '100%',
-              maxWidth: '180px',
-              aspectRatio: '3/4',
-              background: 'var(--bg-elevated)',
-              borderRadius: '8px',
-              border: '1px solid var(--border)',
-              overflow: 'hidden',
-              position: 'relative'
-            }}>
-              <img
-                src="/founder.png"
-                alt="Akshay - Principal at Nimbact"
-                style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(1) contrast(1.08)' }}
-              />
-              {/* Subtle gold overlay at bottom */}
-              <div style={{
-                position: 'absolute',
-                bottom: 0,
-                left: 0,
-                right: 0,
-                height: '40%',
-                background: 'linear-gradient(to top, rgba(200,184,122,0.08), transparent)',
-                pointerEvents: 'none'
-              }} />
-            </div>
-            <div style={{ display: 'flex', gap: '16px', marginTop: '18px' }}>
-              <a
-                href="https://www.instagram.com/nimbact/"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ color: 'var(--accent)', textDecoration: 'none', fontSize: '0.78rem', fontWeight: 500, letterSpacing: '0.05em', textTransform: 'uppercase' }}
-              >
-                Follow the journey ↗
-              </a>
-            </div>
-          </div>
-
-          <div className="fade-up delay-1">
-            <span className="section-label">The Founder</span>
-            <h2 style={{ fontSize: '2rem', marginBottom: '20px', lineHeight: 1.15 }}>
-              High-performance sites. <br />Zero middle-men.
-            </h2>
-            <p style={{ marginBottom: '16px', fontSize: '1rem', lineHeight: 1.7 }}>
-              I'm Akshay. I build digital systems for businesses that value speed and direct communication. When you hire Nimbact, you aren't paying for agency overhead — you're paying for an engineer's accountability.
-            </p>
-            <p style={{ marginBottom: '28px', fontSize: '0.9375rem', color: 'var(--text-secondary)', fontWeight: 300 }}>
-              From initial discovery to launch day, I align every technical choice with your specific business goals. No jargon, just results.
-            </p>
-
-            <ul style={{ listStyle: 'none', padding: 0, marginBottom: '28px' }}>
-              {standards.map((s, i) => (
-                <li key={i} style={{
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  gap: '12px',
-                  marginBottom: '14px',
-                  color: 'var(--text-secondary)',
-                  fontSize: '0.9rem',
-                  fontWeight: 300
-                }}>
-                  <span style={{ color: 'var(--accent)', marginTop: '2px', flexShrink: 0, width: '14px', height: '14px' }}>
-                    <IconCheck />
-                  </span>
-                  {s}
-                </li>
-              ))}
-            </ul>
-
-            <div style={{
-              fontSize: '0.78rem',
-              color: 'var(--text-muted)',
-              paddingTop: '18px',
-              borderTop: '1px solid var(--border)',
-              letterSpacing: '0.06em',
-              textTransform: 'uppercase'
-            }}>
-              Available IST hours · En / Ml / Hi
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-  )
-}
 
 /* ============================================================
    PORTFOLIO
@@ -903,7 +797,6 @@ export default function App() {
         <Hero />
         <Portfolio />
         <Services />
-        <About />
         <Process />
         <Packages />
         <FAQ />
