@@ -68,7 +68,6 @@ function Navbar({ theme, onToggleTheme }) {
     { href: '#contact', label: 'Contact' },
   ]
 
-  
   const go = (href) => {
     setMenuOpen(false)
     document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
