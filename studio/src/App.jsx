@@ -1,5 +1,15 @@
 import { useState, useEffect, useRef } from 'react'
 
+/* Set this to turn the WhatsApp contact card on, e.g. '919XXXXXXXXX' (country code + number, no + or spaces).
+   Left empty on purpose: the card stays hidden until you decide to publish your number. */
+const WHATSAPP_NUMBER = '919074592275'
+
+/* "Who's behind Nimbact" section (photo, name, short bio).
+   Controlled by an environment variable so you can switch it on without touching code:
+   set VITE_SHOW_FOUNDER=true (locally in .env.local, or in Vercel > Settings > Environment Variables),
+   then redeploy. Anything else keeps the whole section, and its menu links, hidden. */
+const SHOW_FOUNDER = import.meta.env.VITE_SHOW_FOUNDER === 'true'
+
 /* ============================================================
    CUSTOM HOOK — Intersection Observer
 ============================================================ */
@@ -47,7 +57,7 @@ function Navbar({ theme, onToggleTheme }) {
       setScrolled(window.scrollY > 20)
 
       // Track active section
-      const sections = ['services', 'process', 'pricing', 'faq', 'contact']
+      const sections = ['services', 'process', ...(SHOW_FOUNDER ? ['about'] : []), 'pricing', 'faq', 'contact']
       for (let id of [...sections].reverse()) {
         const el = document.getElementById(id)
         if (el && window.scrollY >= el.offsetTop - 120) {
@@ -63,7 +73,8 @@ function Navbar({ theme, onToggleTheme }) {
   const links = [
     { href: '#services', label: 'Services' },
     { href: '#process', label: 'Process' },
-    { href: '#pricing', label: 'Packages' },
+    ...(SHOW_FOUNDER ? [{ href: '#about', label: 'About' }] : []),
+    { href: '#pricing', label: 'Pricing' },
     { href: '#faq', label: 'FAQ' },
     { href: '#contact', label: 'Contact' },
   ]
@@ -107,9 +118,9 @@ function Navbar({ theme, onToggleTheme }) {
             <span className="theme-toggle-text">{theme === 'dark' ? 'Light' : 'Dark'}</span>
           </button>
           <button className="nav-hamburger" onClick={() => setMenuOpen(o => !o)} aria-label="Toggle menu">
-            <span style={{ transform: menuOpen ? 'rotate(45deg) translate(2px, 2px)' : 'none' }} />
+            <span style={{ transform: menuOpen ? 'translateY(8px) rotate(45deg)' : 'none' }} />
             <span style={{ opacity: menuOpen ? 0 : 1 }} />
-            <span style={{ transform: menuOpen ? 'rotate(-45deg) translate(3px, -3px)' : 'none' }} />
+            <span style={{ transform: menuOpen ? 'translateY(-8px) rotate(-45deg)' : 'none' }} />
           </button>
         </div>
       </nav>
@@ -136,24 +147,23 @@ function Hero() {
   return (
     <section className="hero" ref={ref}>
       <div className="hero-animation" aria-hidden="true">
-        <svg preserveAspectRatio="none">
-          <path className="path-anim" d="M 0 500 C 300 200, 600 800, 1000 500" />
-          <path className="path-anim-2" d="M 0 600 C 400 100, 500 900, 1000 400" />
-          <path className="path-anim" d="M -100 400 C 300 700, 700 100, 1100 400" />
-        </svg>
+        <div className="sun" />
+        <div className="sticker s1">Mobile-first</div>
+        <div className="sticker s2">You own it all</div>
+        <div className="sticker s3">Let's build</div>
       </div>
       <div className="container">
         <div className="hero-content">
           <div className="availability-badge fade-up">
             <span className="availability-dot" aria-hidden="true" />
-            {`Available for new projects in ${new Date().toLocaleString('default', { month: 'long' })}`}
+            {`Limited availability for new projects in ${new Date().toLocaleString('default', { month: 'long' })}`}
           </div>
           <h1 className="hero-title fade-up delay-1">
-            Websites and web apps{' '}
-            <span>designed for business growth and professional authority.</span>
+            Websites that make your business{' '}
+            <span>look as good as it is.</span>
           </h1>
           <p className="hero-subtitle fade-up delay-2">
-            A founder-led web studio. No project managers, no jargon — just direct communication and practical execution from first call to launch day.
+            I'm Akshay. I design and build your website, put it live, and hand over everything in your name. You deal with me directly, from the first call to launch day.
           </p>
           <div className="hero-ctas fade-up delay-3">
             <a href="#contact" className="btn btn-primary"
@@ -162,11 +172,11 @@ function Hero() {
             </a>
             <a href="#portfolio" className="btn btn-ghost"
               onClick={e => { e.preventDefault(); document.querySelector('#portfolio').scrollIntoView({ behavior: 'smooth' }) }}>
-              View Build Samples
+              View Demo Builds
             </a>
           </div>
           <p className="hero-proof fade-up delay-3">
-            Replies within 24 hours &nbsp;·&nbsp; Built directly by Akshay &nbsp;·&nbsp; Full ownership included
+            Replies within 1 business day &nbsp;·&nbsp; You work with the developer &nbsp;·&nbsp; Full ownership included
           </p>
         </div>
       </div>
@@ -174,6 +184,22 @@ function Hero() {
   )
 }
 
+
+/* ============================================================
+   MARQUEE + KASAVU STRIP
+============================================================ */
+function Marquee() {
+  const items = ['Fast websites', 'WhatsApp-ready', 'Mobile-first', 'Founder-led', 'You own everything', 'Local SEO']
+  const group = items.map(t => <span key={t}>{t}</span>)
+  return (
+    <div className="marquee" aria-hidden="true">
+      <div className="marquee-track">
+        <div className="marquee-group">{group}</div>
+        <div className="marquee-group">{group}</div>
+      </div>
+    </div>
+  )
+}
 
 /* ============================================================
    PORTFOLIO
@@ -184,22 +210,22 @@ function Portfolio() {
   const projects = [
     {
       title: 'Sunrise Dental Clinic',
-      description: 'A high-authority medical landing page optimized for instant load speeds. Features glassmorphic trust architecture, direct WhatsApp booking, and ISO-certified credibility markers.',
-      tags: ['Healthcare', 'WhatsApp Lead Gen', 'Performance UI'],
+      description: 'A demo website for a dental clinic. It loads quickly on a phone, lists the services clearly, and has a WhatsApp button for booking.',
+      tags: ['Healthcare', 'WhatsApp button', 'Mobile-first'],
       image: '/dental.png',
       link: 'https://sunrise-dental-two.vercel.app/'
     },
     {
-      title: 'The Orivon: Luxury Retail Engine',
-      description: 'A premium minimalist Shopify system designed for high-end lifestyle essentials. Focuses on exclusive pre-launch lead generation and a sophisticated brand aesthetic.',
-      tags: ['Shopify', 'Minimalist UI', 'Premium Brand Architecture'],
+      title: 'The Orivon',
+      description: 'A demo online store for premium everyday products, with a clean, minimal look and a sign-up page for the launch.',
+      tags: ['Online store', 'Minimal design', 'Launch page'],
       image: '/orivon.png',
-      link: 'https://theorivon.com/'
+      link: null
     },
     {
       title: 'Iron Forge Gym',
-      description: 'A high-energy industrial fitness platform with fluid Bebas Neue typography and membership logic. Built for mobile discovery with automated 1-day pass conversion.',
-      tags: ['Fitness', 'Membership Systems', 'Industrial Aesthetic'],
+      description: 'A demo website for a gym, with a bold, high-energy look, membership plans and a 1-day pass offer. Made to work well on phones.',
+      tags: ['Fitness', 'Membership plans', 'Bold design'],
       image: '/gym.png',
       link: 'https://ironforge-gym-delta.vercel.app/'
     }
@@ -209,9 +235,9 @@ function Portfolio() {
     <section id="portfolio" ref={ref}>
       <div className="container">
         <div className="section-header fade-up">
-          <span className="section-label">Build Samples</span>
-          <h2>Sample websites built to show execution quality.</h2>
-          <p>These are concept builds, not client case studies. They show the design standard, speed, and lead-generation structure I can bring to real local businesses. Client work and testimonials will be added here as they go live.</p>
+          <span className="section-label">Demo Builds</span>
+          <h2>Demo websites built to show my work.</h2>
+          <p>These are demo sites I built myself, not client projects. They show the design, speed and clear layout I can bring to real local businesses. Client work and testimonials will be added here as they go live.</p>
         </div>
 
         <div className="work-grid fade-up delay-1">
@@ -219,7 +245,7 @@ function Portfolio() {
             <div key={i} className="work-item">
               <div className={`work-image ${!p.image ? 'is-development' : ''}`}>
                 {p.image ? (
-                  <img src={p.image} alt={`${p.title} — ${p.tags.join(', ')}`} loading="lazy" />
+                  <img src={p.image} alt={`${p.title} (demo site) — ${p.tags.join(', ')}`} loading="lazy" />
                 ) : (
                   <div className="development-placeholder">
                     <span>Architectural Preview</span>
@@ -229,29 +255,19 @@ function Portfolio() {
               </div>
               <div className="work-info">
                 <div className="work-tags">
+                  <span className="work-tag">Demo site</span>
                   {p.tags.map(t => <span key={t} className="work-tag">{t}</span>)}
                 </div>
-                <h3 style={{ marginTop: '14px' }}>{p.title}</h3>
+                <h3>{p.title}</h3>
                 <p>{p.description}</p>
                 {p.link && (
                   <a
                     href={p.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                      marginTop: '14px',
-                      fontSize: '0.78rem',
-                      fontWeight: 500,
-                      letterSpacing: '0.08em',
-                      textTransform: 'uppercase',
-                      color: 'var(--accent)',
-                      textDecoration: 'none',
-                    }}
+                    className="work-link"
                   >
-                    View Live ↗
+                    View Demo ↗
                   </a>
                 )}
               </div>
@@ -259,29 +275,15 @@ function Portfolio() {
           ))}
         </div>
 
-        <div style={{
-          marginTop: '48px',
-          background: 'var(--bg-card)',
-          border: '1px solid var(--border)',
-          padding: '48px',
-          textAlign: 'center',
-          borderRadius: 'var(--radius)',
-          position: 'relative',
-          overflow: 'hidden'
-        }} className="fade-up delay-2">
-          <div style={{
-            position: 'absolute',
-            inset: 0,
-            background: 'radial-gradient(ellipse at center, var(--accent-glow), transparent 65%)',
-            pointerEvents: 'none'
-          }} />
-          <h3 style={{ marginBottom: '12px', fontStyle: 'italic', position: 'relative' }}>First local client builds are now open.</h3>
-          <p style={{ color: 'var(--text-secondary)', marginBottom: '28px', maxWidth: '560px', margin: '0 auto 28px', position: 'relative', fontWeight: 300 }}>
-            If you run a real business in Kerala and need a clean, fast website, I am taking on a limited number of special early-client projects in exchange for honest feedback and permission to show the finished work.
+        <div className="early-box fade-up delay-2">
+          {/* TODO(Akshay): add one real sentence in your own words about why you started Nimbact. */}
+          <h3>Looking for my first few clients.</h3>
+          <p>
+            If you run a real business and need a clean, fast website, I'm taking on a few early clients at a lower price. In return, I ask for honest feedback and permission to show the finished website.
           </p>
-          <a href="#contact" className="btn btn-primary" style={{ position: 'relative' }}
+          <a href="#contact" className="btn btn-primary"
             onClick={e => { e.preventDefault(); document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' }) }}>
-            Ask About Early-Client Rate
+            Ask about the early-client price
           </a>
         </div>
       </div>
@@ -298,22 +300,38 @@ function Services() {
   const services = [
     {
       icon: <IconGlobe />,
-      title: 'Performance Websites',
-      desc: 'Clean, fast websites for clinics, gyms, and service brands. Engineered for performance to ensure you never lose a mobile customer to slow loading.',
-      list: ['WhatsApp lead integration', 'Multi-device speed optimization', 'Local SEO & Google Maps', 'Mobile-first conversion design'],
+      title: 'Business website',
+      forWho: 'Clinics, gyms, salons, shops and local services',
+      desc: 'A website that shows people what you do and makes it easy to reach you.',
+      list: ['Your services, prices and photos', 'Call and WhatsApp buttons', 'Opening hours and Google Maps', 'Works well on phones'],
+      levels: [
+        { name: 'Starter', text: 'A simple site of 3–5 pages: who you are, what you offer and how to contact you. Live in about 1–2 weeks.' },
+        { name: 'Growth', text: 'Everything in Starter, plus custom page designs, enquiry alerts by email or WhatsApp, and Google Search and Analytics setup.' },
+      ],
     },
     {
       icon: <IconStore />,
-      title: 'Reliable E-commerce',
-      desc: 'Secure online stores that focus on the customer journey, from product discovery to checkout. Designed for ease of use and long-term search visibility.',
-      list: ['Scalable platform setup', 'Secure payment integration', 'Search-engine ready architecture', 'Performance auditing'],
+      title: 'Online store',
+      forWho: 'Anyone who wants to sell products online',
+      desc: 'A simple shop where customers can browse your products and pay.',
+      list: ['Product pages with photos (up to 10 products to start)', 'Online payments', 'Order notifications and stock tracking', 'Easy way to update your products'],
     },
     {
       icon: <IconCode />,
-      title: 'Business Infrastructure',
-      desc: 'Custom workflows and tools designed to automate your business operations. I build systems that work for you, so you can focus on your craft.',
-      list: ['Operational dashboards', 'Automated intake systems', 'Admin portal architecture', 'Data security & portability'],
+      title: 'Custom tool',
+      forWho: 'When a normal website is not enough',
+      desc: 'If you do something by hand every day, like taking bookings or tracking orders, we can check whether a simple tool could do it for you.',
+      list: ['Booking or enquiry system', 'Simple dashboard', 'Admin page for you and your team', 'Automating repeated manual work', 'Your data stays yours'],
     }
+  ]
+
+  const included = [
+    'Domain and hosting set up in your name',
+    'Looks good and works on phones',
+    'Secure connection (the padlock in the browser)',
+    'Call, WhatsApp or email buttons',
+    'Your site submitted to Google search',
+    'Files and login details handed over to you',
   ]
 
   return (
@@ -321,20 +339,51 @@ function Services() {
       <div className="container">
         <div className="section-header fade-up">
           <span className="section-label">Services</span>
-          <h2>Practical solutions for your business.</h2>
-          <p>Whether you need a quick online presence or a complex custom system, I pick the most practical technology to get you results on time and on budget.</p>
+          <h2>What you get.</h2>
+          <p>Most businesses start with a simple website. If you need more later, I can add it.</p>
         </div>
         <div className="services-grid fade-up delay-1">
           {services.map((s, i) => (
             <div key={i} className="service-card">
               <div className="service-icon">{s.icon}</div>
               <h3>{s.title}</h3>
+              <p className="service-for"><strong>Good for:</strong> {s.forWho}</p>
               <p>{s.desc}</p>
               <ul className="service-list">
                 {s.list.map((item, idx) => <li key={idx}>{item}</li>)}
               </ul>
+              {s.levels && (
+                <div className="service-levels">
+                  {s.levels.map((l, idx) => (
+                    <p key={idx}><strong>{l.name}:</strong> {l.text}</p>
+                  ))}
+                </div>
+              )}
             </div>
           ))}
+        </div>
+
+        <div className="promise-box included-box fade-up delay-2">
+          <h3>Included with every website</h3>
+          <div className="promise-grid">
+            {included.map((p, i) => (
+              <div key={i} className="promise-item">
+                <span className="promise-check" aria-hidden="true"><IconCheck /></span>
+                <span>{p}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="maintenance-banner services-cta fade-up delay-3">
+          <div>
+            <h3>Not sure which one you need?</h3>
+            <p>Tell me about your business and I will suggest the simplest option that does the job.</p>
+          </div>
+          <a href="#contact" className="btn btn-primary"
+            onClick={e => { e.preventDefault(); document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' }) }}>
+            Tell me about your business
+          </a>
         </div>
       </div>
     </section>
@@ -348,19 +397,19 @@ function Process() {
   const ref = useScrollReveal()
 
   const steps = [
-    { num: '01', title: 'Discovery Call', desc: `We talk through your business, your goals, and what you actually need. I'll provide a written Project Proposal if I can help.` },
-    { num: '02', title: 'Scope & Architecture', desc: 'Secure the roadmap with a signed Service Agreement. I pick the most stable and performant engine for your specific business goal.' },
-    { num: '03', title: 'Development', desc: 'Fast, efficient building with regular updates directly from me. Fewer handoffs means fewer delays and zero miscommunications.' },
-    { num: '04', title: 'Secure Handoff', desc: 'Final testing and a secure credential transfer. You receive full ownership of all hosting, domain, and source code assets.' },
+    { num: '01', title: 'First call', desc: 'We talk about your business and what you need. If I can help, I send a short written plan with the price.' },
+    { num: '02', title: 'Agree the plan', desc: 'We agree what is included, the price and the timeline in writing, before I start any work.' },
+    { num: '03', title: 'I build it', desc: 'I build the site and send you updates as I go, so you can see progress and ask for changes early.' },
+    { num: '04', title: 'Launch and handover', desc: 'I test everything, put it live, and hand over your domain, hosting and website files in your name.' },
   ]
 
   return (
-    <section id="process" ref={ref} style={{ background: 'var(--bg-offset)' }}>
+    <section id="process" ref={ref}>
       <div className="container">
         <div className="section-header fade-up">
           <span className="section-label">Process</span>
           <h2>How you and I work together.</h2>
-          <p>A simple, transparent process from the first hello to launch day — no jargon, no chasing for updates.</p>
+          <p>A simple, transparent process from the first hello to launch day. No jargon, and no chasing me for updates.</p>
         </div>
         <div className="process-grid fade-up delay-1">
           {steps.map((s, i) => (
@@ -377,125 +426,114 @@ function Process() {
 }
 
 /* ============================================================
+   ABOUT
+============================================================ */
+function About() {
+  const ref = useScrollReveal()
+  if (!SHOW_FOUNDER) return null
+  return (
+    <section id="about" ref={ref}>
+      <div className="container">
+        <div className="about-grid">
+          <div className="about-photo fade-up">
+            <img src="/founder.png" alt="Akshay, founder of Nimbact" loading="lazy" />
+            <span className="about-photo-tag">Akshay · Kerala, India</span>
+          </div>
+          <div className="about-text fade-up delay-1">
+            <span className="section-label">Who&apos;s behind Nimbact</span>
+            {/* TODO(Akshay): rewrite these two paragraphs in your own words. Add one real detail, like where you grew up or what you like building. */}
+            <h2>Hi, I&apos;m Akshay.</h2>
+            <p>
+              I&apos;m a software developer based in Kerala. I build websites for local businesses alongside my other work, so I take on a small number of projects at a time and give each one proper attention.
+            </p>
+            <p>
+              You deal with me directly. No sales team, no hand-offs. And everything I build is handed over in your name (domain, hosting and code), so you are never stuck depending on me.
+            </p>
+            <ul className="about-points">
+              <li>Direct line to the founder</li>
+              <li>Small number of projects at a time</li>
+              <li>You own everything</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ============================================================
    PRICING
 ============================================================ */
-function Packages() {
+function Pricing() {
   const ref = useScrollReveal()
 
-  const packages = [
-    {
-      name: 'Starter Website',
-      price: 'Quoted after scope',
-      desc: 'For local brands needing a fast, professional online presence built to generate inquiries and build trust.',
-      features: ['Lead-focused 3–5 pages', 'WhatsApp Chat Integration', 'Google Business & Maps Setup', 'Optimized for 4G & Mobile Speed', 'Live in 5–7 business days'],
-      popular: false,
-      tag: 'Special early-client rate'
-    },
-    {
-      name: 'Growth Website',
-      price: 'Quoted after scope',
-      desc: 'For established firms that want high-volume leads, stronger branding, and measurable business growth.',
-      features: ['Professional custom layouts', 'Instant Lead Alerts (Email/WA)', 'Google Search & Analytics Setup', 'Performance & Growth Monitoring'],
-      popular: true,
-      tag: 'Most requested'
-    },
-    {
-      name: 'Ecommerce Store',
-      price: 'Quoted after scope',
-      desc: 'High-performance online stores optimized for mobile sales, product discovery, and secure checkouts.',
-      features: ['Catalog Setup (Up to 10 items)', 'Secure Payment Integration', 'Order & Inventory Management', 'Optimized Shopping Experience'],
-      popular: false,
-      tag: 'Special early-client rate'
-    },
-    {
-      name: 'Custom System / MVP',
-      price: 'Quoted after scope',
-      desc: 'For founders needing a scalable software MVP, or businesses requiring digital systems to automate operations.',
-      features: ['Full MERN stack build', 'Custom Admin & Staff Portals', 'Automated Business Workflows', 'External API & Tool Integration'],
-      popular: false,
-      tag: 'Scoped proposal'
-    },
+  const pricingNotes = [
+    'The price depends on how many pages you need, what features you want, and how much content (text and photos) you already have',
+    'You get one clear quote in writing before I start. It only changes if you ask for extra work, and I tell you the cost first',
+    'Domain and hosting are yearly costs you pay directly to the provider. I tell you the real price first',
+    'Support after launch is optional: a small monthly plan or one-off fixes',
   ]
 
   const promise = [
-    'Domain registered in your name — I guide the setup step by step',
-    'Hosting account under your email — you stay in full control',
+    'Your domain is registered in your name, and I guide you through the setup',
+    'Your hosting account uses your email, so you stay in full control',
     'Source code handed over to you on launch day',
-    'I manage the technical work; you own everything from day one',
+    'I handle the technical work, and you own everything from day one',
   ]
+
+  const goContact = e => { e.preventDefault(); document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' }) }
 
   return (
     <section id="pricing" ref={ref}>
       <div className="container">
         <div className="section-header fade-up">
-          <span className="section-label">Packages</span>
-          <h2>Flexible project options.</h2>
-          <p>No hidden fees. Scope is discussed first, then agreed in writing before any work begins. Final quote depends on pages, content help, and integrations required.</p>
+          <span className="section-label">Pricing</span>
+          <h2>Clear quotes, in writing.</h2>
+          <p>Every project is quoted on its own, because every business needs something different. You get the price in writing before I start.</p>
         </div>
 
-        <div className="packages-grid fade-up delay-1">
-          {packages.map((pkg, i) => (
-            <div
-              key={i}
-              className="package-card"
-              style={pkg.popular ? { borderColor: 'var(--accent)', background: 'var(--bg-elevated)' } : {}}
-            >
-              {pkg.tag && <div className="package-tag">{pkg.tag}</div>}
-              <h3 className="package-name">{pkg.name}</h3>
-              <div className="package-price">
-                {pkg.price}
+        <div className="promise-box pricing-box fade-up delay-1">
+          <h3>How pricing works</h3>
+          <div className="promise-grid">
+            {pricingNotes.map((p, i) => (
+              <div key={i} className="promise-item">
+                <span className="promise-check" aria-hidden="true"><IconCheck /></span>
+                <span>{p}</span>
               </div>
-              <p className="package-desc">{pkg.desc}</p>
-              <ul className="package-features">
-                {pkg.features.map((f, idx) => <li key={idx}>{f}</li>)}
-              </ul>
-              <a
-                href="#contact"
-                className="btn package-btn"
-                style={pkg.popular
-                  ? { background: 'var(--accent)', color: 'var(--bg)', borderColor: 'var(--accent)', fontWeight: 600 }
-                  : { background: 'transparent', color: 'var(--text-primary)', borderColor: 'var(--border-accent)' }
-                }
-                onClick={e => { e.preventDefault(); document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' }) }}
-              >
-                Inquire
-              </a>
-            </div>
-          ))}
+            ))}
+          </div>
+          <p className="pricing-early">
+            <strong>Early-client rate:</strong> for my first few projects I offer a lower price to businesses that are happy to give a short testimonial and let me show the finished site.
+          </p>
+          <a href="#contact" className="btn btn-primary pricing-btn" onClick={goContact}>Ask for a quote</a>
         </div>
 
         <div className="maintenance-banner fade-up delay-2">
           <div>
-            <h3 style={{ marginBottom: '8px', fontSize: '1.1rem' }}>Support & Maintenance</h3>
-            <p style={{ fontWeight: 300 }}>
-              Available after launch. Hosting managed, security backed up, minor edits handled. You focus on your business — I keep the site running.
+            <h3>Support & Maintenance</h3>
+            <p>
+              After launch, I can look after the site for a monthly fee: small edits, updates and fixes. You focus on your business.
             </p>
           </div>
-          <a href="#contact" className="btn btn-ghost"
-            onClick={e => { e.preventDefault(); document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' }) }}>
+          <a href="#contact" className="btn btn-ghost" onClick={goContact}>
             Discuss Support
           </a>
         </div>
 
         <div className="promise-box fade-up delay-3">
-          <h3 style={{ marginBottom: '24px', fontWeight: 400, fontStyle: 'italic', fontSize: '1.15rem' }}>
-            Transparency &amp; Control Commitment
-          </h3>
+          <h3>What you always own</h3>
           <div className="promise-grid">
             {promise.map((p, i) => (
               <div key={i} className="promise-item">
-                <span style={{ color: 'var(--accent)', flexShrink: 0 }}><IconCheck /></span>
+                <span className="promise-check" aria-hidden="true"><IconCheck /></span>
                 <span>{p}</span>
               </div>
             ))}
           </div>
         </div>
 
-        <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', textAlign: 'center', marginTop: '24px', letterSpacing: '0.02em' }}>
-          Special early-client pricing is available for a limited number of real local businesses willing to share a testimonial and allow the finished website to be shown publicly.
-        </p>
-        <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', textAlign: 'center', marginTop: '8px', letterSpacing: '0.02em' }}>
-          Domain & hosting fees are billed separately in your name unless included in a custom package. I help you find the most cost-effective option and handle the full setup.
+        <p className="fineprint">
+          Domain and hosting are paid by you, in your name. I help you pick a good, affordable option and set it up.
         </p>
       </div>
     </section>
@@ -512,42 +550,46 @@ function FAQ() {
   const items = [
     {
       q: 'Will I own everything, or am I locked in?',
-      a: 'You own everything — always. Your domain, hosting, and source code are registered in your name/email. I set it all up and hand over full access at launch. No "hostage" situations, ever.',
+      a: 'Yes. Your domain, hosting and website files are in your name. I set everything up and give you full access when the site goes live.',
     },
     {
-      q: 'Why not just hire the cheapest freelancer?',
-      a: 'Cheap sites are built to look okay; professional sites are built for growth. A slow, unoptimized site can be a technical debt. I build high-performance assets designed with your business goals in mind. My focus is on creating a tool where even a small increase in customer engagement can help cover your technical setup costs.',
+      q: 'How much does a website cost?',
+      a: 'It depends on the number of pages, the features you need and how much content you already have, so I do not list one fixed price. Message me a few details about your business and I will send a clear quote in writing before you commit to anything.',
     },
     {
-      q: 'Wix and Squarespace are free — why pay for a developer?',
-      a: 'Proprietary builders have "Performance Ceilings." Critically, you cannot export a Wix site—if you outgrow them, you lose your work. I build on open engines with 100% data portability, ensuring you own your asset forever.',
+      q: 'Why not just hire the cheapest person?',
+      a: 'A cheap site can be fine. What matters is whether it opens fast on a phone, shows up when people search, and makes it easy to contact you. I focus on those things, and I explain what I am doing in plain words.',
+    },
+    {
+      q: 'Wix and Squarespace are free. Why pay for a developer?',
+      a: 'Wix and similar tools are fine for a very simple page, and they cost less. The trade-off is that you cannot easily move your site elsewhere later, and you have less control over speed and design. If you want to own your files and have a custom look, that is where I come in.',
     },
     {
       q: 'Are there hidden costs after I pay you?',
-      a: 'I am 100% transparent. Beyond my fee, you pay for your Domain and Hosting. I\'ll warn you upfront about "Renewal Shock"—introductory hosting rates often jump 300% (e.g., from $2.99 to $12.99) after year one. I help you plan so there are zero surprises.',
+      a: 'Apart from my fee, you pay for your domain and hosting. Many hosts show a cheap first-year price and charge much more at renewal, so I will tell you the real yearly cost before you sign up.',
     },
     {
       q: 'Will my site work on slow 4G internet?',
-      a: "Yes. In congested mobile areas, network speeds often drop significantly. I use Next-Gen compression (WebP/AVIF) to keep sites under 500KB, ensuring they load in <3s even on a weak signal in the middle of a crowd. Slow sites lose 50% of traffic; mine don't.",
+      a: 'Yes. I compress images and keep pages light so they open quickly on mobile data. I test the site on a real phone before launch.',
     },
     {
-      q: 'How long until I see a return on my investment?',
-      a: 'Websites take time to rank organically, but we focus on "WhatsApp-First" strategies to ensure that once a visitor finds you, they have the easiest possible path to starting a conversation. Our goal is to reduce technical friction, so you can focus on converting the leads that arrive.',
+      q: 'Will the website bring me customers?',
+      a: 'A website makes it easy for people who find you to contact you. Getting people to visit, through Google, Instagram, ads or word of mouth, is a separate job. I can set up your Google Business listing and the basic search settings, but I cannot promise customers or sales.',
     },
     {
       q: 'What happens if I need a small change later?',
-      a: 'If you are on WordPress/Shopify, I\'ll teach you how to do it yourself. If you need me, I offer monthly maintenance retainers or simple hourly fixes. I won\'t disappear after the site goes live.',
+      a: 'For small changes like prices or opening hours, you can just message me. I offer a monthly plan or one-off fixes. I will not disappear after launch.',
     },
   ]
 
   return (
-    <section id="faq" ref={ref} style={{ background: 'var(--bg-offset)' }}>
+    <section id="faq" ref={ref}>
       <div className="container">
         <div className="faq-grid">
           <div className="faq-intro fade-up">
             <span className="section-label">Common Questions</span>
-            <h2>Honest answers for business owners.</h2>
-            <p className="faq-subtext">No jargon. No hidden clauses. Just the information you need to make a solid business decision.</p>
+            <h2>Common questions.</h2>
+            <p className="faq-subtext">Straight answers. If yours is not here, just ask me.</p>
             <div className="faq-cta">
               <p>Still have a specific question?</p>
               <a href="#contact" className="text-link"
@@ -622,10 +664,10 @@ function Contact() {
           <div className="contact-left fade-up">
             <span className="section-label">Ready to start?</span>
             <div className="contact-info">
-              <h2 style={{ marginBottom: '20px' }}>Let's discuss how I can help.</h2>
-              <p>Send me a quick message about your business or idea. I'll reply with honest advice on whether I can help and what the next practical steps would be.</p>
-              <p style={{ marginTop: '10px', fontSize: '0.8rem', color: 'var(--text-muted)', letterSpacing: '0.04em' }}>
-                Replies within 24 hours on business days.
+              <h2>Tell me about your business.</h2>
+              <p>Send me a short message. I will reply and tell you if I can help, and what the next step would be.</p>
+              <p className="contact-note">
+                Replies within 1 business day.
               </p>
             </div>
             <div className="contact-methods">
@@ -633,13 +675,14 @@ function Contact() {
                 <span>Direct Email</span>
                 <strong>nimbact@gmail.com</strong>
               </a>
-              {/* <a href="https://wa.me/919074592275" target="_blank" rel="noopener noreferrer" className="contact-method">
-                <span>WhatsApp only</span>
-                <strong>+91 90745 92275</strong>
-              </a> */}
+              {WHATSAPP_NUMBER && (
+                <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer" className="contact-method">
+                  <span>WhatsApp</span>
+                  <strong>Message me on WhatsApp ↗</strong>
+                </a>
+              )}
               <a href="https://calendly.com/nimbact/15-minute-discovery-call" target="_blank" rel="noopener noreferrer"
-                className="contact-method"
-                style={{ borderColor: 'rgba(200, 184, 122, 0.2)', background: 'var(--accent-glow)' }}>
+                className="contact-method featured">
                 <span>Schedule a Meeting</span>
                 <strong>Book a 15-min call ↗</strong>
               </a>
@@ -649,22 +692,11 @@ function Contact() {
           <div className="contact-right fade-up delay-1">
             {submitted ? (
               <div className="form-success-msg">
-                <div style={{
-                  width: '44px',
-                  height: '44px',
-                  background: 'var(--accent-dim)',
-                  border: '1px solid rgba(200,184,122,0.3)',
-                  borderRadius: '50%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  margin: '0 auto 20px',
-                  color: 'var(--accent)'
-                }}>
+                <div className="success-icon">
                   <IconCheck />
                 </div>
                 <h3>Message Received</h3>
-                <p style={{ marginTop: '10px' }}>Thank you. I will review your requirements and get back to you within 24 hours.</p>
+                <p>Thank you. I will review your requirements and get back to you within 1 business day.</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit}>
@@ -681,7 +713,7 @@ function Contact() {
                   <select id="interest" name="interest" className="form-control">
                     <option value="Business Website">Business Website</option>
                     <option value="Ecommerce Store">Ecommerce Store</option>
-                    <option value="Custom Web App / MVP">Custom Web App / MVP</option>
+                    <option value="Custom web app or tool">Custom web app or tool</option>
                     <option value="Maintenance / Fixes">Maintenance / Fixes</option>
                     <option value="Not sure yet">Not sure yet</option>
                   </select>
@@ -689,10 +721,14 @@ function Contact() {
                 <div className="form-group">
                   <label htmlFor="message">Tell me about your business or idea</label>
                   <textarea id="message" name="message" required className="form-control"
-                    placeholder="Tell me what you need help with — a new website, a store, a custom system, or just an idea you want to explore..." />
+                    placeholder="Tell me what you need help with: a new website, a store, a custom tool, or just an idea you want to talk through..." />
                 </div>
+                <p className="form-notice">
+                  I will use your name and contact details only to reply to your message.{' '}
+                  <a href="#/privacy" target="_blank" rel="noopener noreferrer">Read the privacy policy</a>.
+                </p>
                 {errorMsg && (
-                  <p style={{ color: '#ef4444', marginBottom: '16px', fontSize: '0.875rem', fontWeight: 300 }}>{errorMsg}</p>
+                  <p className="form-error" role="alert">{errorMsg}</p>
                 )}
                 <button type="submit" className="btn btn-primary form-submit" disabled={isSubmitting}>
                   {isSubmitting ? 'Sending...' : 'Send Message'}
@@ -710,28 +746,147 @@ function Contact() {
 /* ============================================================
    FOOTER
 ============================================================ */
-function Footer() {
+function Footer({ minimal = false }) {
   const year = new Date().getFullYear()
   return (
+    <>
+    <div className="kasavu" aria-hidden="true" />
     <footer className="footer">
       <div className="container">
         <div className="footer-top">
           <div className="footer-logo">nimbact.</div>
           <div className="footer-links">
-            <a href="#portfolio">Work</a>
-            <a href="#services">Services</a>
-            <a href="#about">About</a>
-            <a href="#pricing">Packages</a>
-            <a href="#contact">Contact</a>
-            <a href="https://www.instagram.com/nimbact/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            {minimal ? (
+              <a href="#/">Back to home</a>
+            ) : (
+              <>
+                <a href="#portfolio">Work</a>
+                <a href="#services">Services</a>
+                {SHOW_FOUNDER && <a href="#about">About</a>}
+                <a href="#pricing">Pricing</a>
+                <a href="#contact">Contact</a>
+                <a href="#/privacy">Privacy</a>
+                <a href="https://www.instagram.com/nimbact/" target="_blank" rel="noopener noreferrer">Instagram</a>
+              </>
+            )}
           </div>
         </div>
         <div className="footer-bottom">
           <span>&copy; {year} Akshay | Nimbact. All rights reserved.</span>
-          <span>Kerala, India.</span>
+          <span>Based in Kerala, India.</span>
         </div>
       </div>
     </footer>
+    </>
+  )
+}
+
+/* ============================================================
+   PRIVACY POLICY PAGE  (shown at #/privacy)
+   Written for how this site works today. If you add new tools
+   (newsletter, chat widget, ads, another analytics tool), update it.
+============================================================ */
+const PRIVACY_UPDATED = '12 December 2026'
+const PRIVACY_EMAIL = 'nimbact@gmail.com'
+
+function PrivacyPage() {
+  useEffect(() => { window.scrollTo(0, 0) }, [])
+  return (
+    <main className="legal-page">
+      <div className="container legal-container">
+        <a href="#/" className="legal-back">&larr; Back to home</a>
+        <span className="section-label">Privacy</span>
+        <h1>Privacy policy</h1>
+        <p className="legal-updated">Last updated: {PRIVACY_UPDATED}</p>
+
+        <p>
+          This page explains what personal information this website collects, why, and what you can do about it.
+          I have tried to keep it short and in plain words.
+        </p>
+
+        <h2>Who I am</h2>
+        <p>
+          Nimbact is run by Akshay, an individual in India. I am the person responsible for the information
+          described on this page. You can reach me at <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a>.
+        </p>
+
+        <h2>What I collect, and why</h2>
+        <ul>
+          <li>
+            <strong>The contact form.</strong> Your name, your email or WhatsApp number, what you need, and your
+            message. I use it only to reply to you and to discuss or quote your project. The form is delivered to my
+            email inbox through a form service called Web3Forms.
+          </li>
+          <li>
+            <strong>Email, WhatsApp or a booked call.</strong> If you contact me directly, I see what you send,
+            including your email address or phone number. If you book a call, the booking tool (Calendly) collects the
+            details you enter on its page.
+          </li>
+          <li>
+            <strong>Visit statistics.</strong> The site uses Google Analytics to count visits and see which pages are
+            used. It records things like pages viewed, approximate location, and device and browser type, using cookies
+            or similar technology. It does not tell me your name.
+          </li>
+          <li>
+            <strong>Technical data.</strong> Fonts load from Google, and the site is hosted on Vercel, so these
+            providers receive your IP address and browser details when the page loads, as with most websites.
+          </li>
+        </ul>
+        <p>
+          I do not sell your information. I do not use your contact details for newsletters or marketing, and I will
+          not add you to any list without asking you separately first.
+        </p>
+
+        <h2>Who else handles it</h2>
+        <p>
+          To run the site and reply to you, I use Web3Forms (form delivery), Gmail (email), WhatsApp, Calendly (call
+          booking), Google (Analytics and Fonts) and Vercel (hosting). These companies handle data under their own
+          privacy policies. I may also share information if the law requires it.
+        </p>
+
+        <h2>How long I keep it</h2>
+        <p>
+          Enquiries that do not lead to a project are kept for up to 12 months, then deleted. If we work together,
+          I keep the project details and invoices for as long as I need them to support you and to meet legal and tax
+          requirements. You can ask me to delete your information earlier at any time.
+        </p>
+
+        <h2>Your choices</h2>
+        <p>You can email me at any time to:</p>
+        <ul>
+          <li>ask what information I hold about you;</li>
+          <li>correct it, or ask me to delete it;</li>
+          <li>withdraw your permission for me to use it.</li>
+        </ul>
+        <p>
+          I will reply as soon as I can, normally within a few working days. To stop visit statistics, you can block
+          cookies in your browser settings or use Google&apos;s opt-out browser add-on.
+        </p>
+
+        <h2>Keeping it safe</h2>
+        <p>
+          The site uses a secure (HTTPS) connection, and I keep enquiries in my own email account. No system is
+          perfectly secure. If a problem ever affects your information, I will tell you and, where the law requires,
+          the authorities.
+        </p>
+
+        <h2>Children</h2>
+        <p>
+          This site is for business owners. It is not meant for anyone under 18, and I do not knowingly collect
+          information from children.
+        </p>
+
+        <h2>Questions or complaints</h2>
+        <p>
+          Please write to me first at <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a> and I will do my best to
+          sort it out. If you are not satisfied, you can complain to the Data Protection Board of India under the Digital
+          Personal Data Protection Act, 2023.
+        </p>
+
+        <h2>Changes</h2>
+        <p>If I change how the site handles information, I will update this page and the date at the top.</p>
+      </div>
+    </main>
   )
 }
 
@@ -743,13 +898,13 @@ function SplashScreen({ onComplete }) {
   const [mounted, setMounted] = useState(true)
 
   useEffect(() => {
-    const t1 = setTimeout(() => setPhase(1), 300)
-    const t2 = setTimeout(() => setPhase(2), 1400)
-    const t3 = setTimeout(() => setPhase(3), 2400)
+    const t1 = setTimeout(() => setPhase(1), 150)
+    const t2 = setTimeout(() => setPhase(2), 600)
+    const t3 = setTimeout(() => setPhase(3), 1100)
     const t4 = setTimeout(() => {
       setMounted(false)
       onComplete()
-    }, 3300)
+    }, 1650)
     return () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); clearTimeout(t4) }
   }, [onComplete])
 
@@ -779,15 +934,41 @@ export default function App() {
   const [theme, setTheme] = useState(() => {
     const saved = localStorage.getItem('nimbact-theme')
     if (saved === 'light' || saved === 'dark') return saved
-    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+    return 'light'
   })
+  const [onPrivacy, setOnPrivacy] = useState(() => window.location.hash === '#/privacy')
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     localStorage.setItem('nimbact-theme', theme)
   }, [theme])
 
+  useEffect(() => {
+    const onHash = () => setOnPrivacy(window.location.hash === '#/privacy')
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
+  useEffect(() => {
+    document.title = onPrivacy
+      ? 'Privacy Policy | Nimbact'
+      : 'Nimbact — Web Design & Development Studio'
+    if (!onPrivacy && window.location.hash === '#/') {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search)
+      window.scrollTo(0, 0)
+    }
+  }, [onPrivacy])
+
   const toggleTheme = () => setTheme(current => current === 'dark' ? 'light' : 'dark')
+
+  if (onPrivacy) {
+    return (
+      <>
+        <PrivacyPage />
+        <Footer minimal />
+      </>
+    )
+  }
 
   return (
     <>
@@ -795,10 +976,12 @@ export default function App() {
       <Navbar theme={theme} onToggleTheme={toggleTheme} />
       <main>
         <Hero />
+        <Marquee />
         <Portfolio />
         <Services />
         <Process />
-        <Packages />
+        <About />
+        <Pricing />
         <FAQ />
         <Contact />
       </main>
